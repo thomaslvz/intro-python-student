@@ -28,7 +28,7 @@ A chaque début de séance, une commande est lancée dans un terminal pour véri
 | **Séance 5**      | NumPy (2/2) et pandas (1/2)                             | [Présentation](https://thomaslvz.github.io/intro-python-student/05_numpy-advanced-and-intro-to-pandas) / [TD](td/05/readme.md)                                                                                          | [Aide mémoire (Cheatsheet) pandas](https://assets.ctfassets.net/wp1lcwdav1p1/3CRlFPO0cY99vmTFCNxLzL/d3b130e8dd2e6d19ee55a9ce25d140bb/Pandas_Visual_Resources.pdf) |
 | **Séance 6**      | pandas (2/2)                                            | [Présentation](https://thomaslvz.github.io/intro-python-student/06_pandas-advanced) / [TD](td/06/readme.md)                                                                                                             |                                                                                                                                                                   |
 | **Séance 7**      | Data-visualisation                                      | [Présentation](https://thomaslvz.github.io/intro-python-student/07_Dataviz) / [TD](td/07/readme.md)                                                                                                                     | [Aide mémoire (Cheatsheet) Matplotlib](https://matplotlib.org/cheatsheets/)                                                                                       |
-| **Séance 8**      | Optimisation, régression                                |                                                                                                                                                                                                                         |                                                                                                                                                                   |
+| **Séance 8**      | Optimisation (SciPy), régression (statsmodels)          | [Présentation](https://thomaslvz.github.io/intro-python-student/08_optimization_and_regression) / [TD](td/08/readme.md)                                                                                                 |                                                                                                                                                                   |
 | **Séance 9**      |                                                         |                                                                                                                                                                                                                         |                                                                                                                                                                   |
 
 ### Ressources externes / Bibliographie
@@ -38,7 +38,7 @@ A chaque début de séance, une commande est lancée dans un terminal pour véri
 **Niveau débutant.e :**
 
 - Capsules vidéo sur [learn.microsoft.com](https://learn.microsoft.com/en-us/shows/intro-to-python-development/) (en anglais)
-- [Cours d'introduction à python](https://inseefrlab.github.io/formation-python-initiation/) pour les agents du Service Statistique Public (en français, open source sous licence MIT)u
+- [Cours d'introduction à python](https://inseefrlab.github.io/formation-python-initiation/) pour les agents du Service Statistique Public (en français, open source sous licence MIT)
 
 **Niveau interméiaire/avancé.e :**
 
