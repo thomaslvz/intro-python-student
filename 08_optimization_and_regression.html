@@ -229,7 +229,7 @@
 <p>Dans ce cours, nous utilisons uniquement la fonction <code>minimize</code> du sous-module <code>optimize</code> de <code>SciPy</code>.</p>
 </div>
 <div class="fragment">
-<div id="1e81b0f5" class="cell" data-execution_count="1">
+<div id="dc784574" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize  <span class="co"># SciPy</span></span></code></pre></div>
 </div>
 </div>
@@ -247,7 +247,7 @@
 <p>En optimisation, la fonction à minimiser s’appelle la <strong>fonction objectif</strong>.</p>
 </div>
 <div class="fragment">
-<div id="d5b7b17a" class="cell" data-execution_count="2">
+<div id="e16c8a37" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
 <span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
@@ -276,7 +276,7 @@
 <ul>
 <li class="fragment"><p>💡 <code>minimize</code> cherche un minimum. Si on veut maximiser une fonction, on minimise son opposé.</p></li>
 <li class="fragment"><p>On a accès à chaque élément du résultat, via le nom de l’attribut :</p>
-<div id="532dbcaf" class="cell" data-execution_count="3">
+<div id="f9084c09" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> minimize(objective, x0<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.x)  <span class="co"># valeur de x au minimum</span></span>
@@ -289,7 +289,7 @@ True</code></pre>
 </div>
 </div></li>
 <li class="fragment"><p>Le minimum <code>result.x</code> est stocké sous forme de <code>ndarray</code> NumPy (=liste).</p>
-<div id="ff026570" class="cell" data-execution_count="4">
+<div id="3a001ab8" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.x[<span class="dv">0</span>])</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3.0000000283269603</code></pre>
@@ -320,7 +320,7 @@ x_1\\ x_2
 </div>
 <div class="fragment">
 <p>afin d’être homogène avec la notion de <code>ndarray</code> NumPy (ou de liste python) :</p>
-<div id="68de8f3c" class="cell" data-execution_count="5">
+<div id="4f018f13" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
 <span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (x[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">4</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span></span></code></pre></div>
 </div>
@@ -328,7 +328,7 @@ x_1\\ x_2
 </section>
 <section id="optimisation-libre-fonction-de-plusieurs-variables-22" class="slide level2 tiny-slide">
 <h2>Optimisation libre : fonction de plusieurs variables (2/2)</h2>
-<div id="bbbb0ad0" class="cell" data-execution_count="6">
+<div id="20189c48" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
 <span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
@@ -400,7 +400,7 @@ x_1\\ x_2
 </ul>
 </div><div class="column small fragment" style="width:40%;">
 <p>🎯 Avec Scipy :</p>
-<div id="f3592e67" class="cell" data-execution_count="7">
+<div id="261e01f3" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
 <span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">4</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (x[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">3</span>) <span class="op">**</span> <span class="dv">2</span></span>
 <span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
@@ -445,7 +445,7 @@ x_1\\ x_2
 <section id="importer-statsmodels" class="slide level2">
 <h2>Importer <code>statsmodels</code></h2>
 <p>La manière la plus intuitive de réaliser des régressions est d’utiliser le “formula API” de <code>statsmodels</code> :</p>
-<div id="2e204112" class="cell" data-execution_count="8">
+<div id="a9d9d29a" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -461,7 +461,7 @@ x_1\\ x_2
 <div class="fragment">
 <div class="columns">
 <div class="column" style="width:78%;">
-<div id="04cebbb8" class="cell" data-execution_count="10">
+<div id="8efdca01" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
@@ -552,10 +552,10 @@ x_1\\ x_2
 <p>👉 On peut aussi tracer plusieurs scatterplot un à un avec <code>pandas</code>.</p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><br> <br> ❓ Etudions le lien entre <code>body_mass_g</code> et la <code>bill_length_mm</code>.</p>
+<p><br> <br> ❓ Etudions le lien entre <code>body_mass_g</code> et <code>flipper_length_mm</code>.</p>
 </div>
 </div><div class="column fragment" data-fragment-index="2" style="width:40%;">
-<div id="461aa42d" class="cell" data-execution_count="11">
+<div id="ef46958b" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>sns.pairplot(df)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -574,20 +574,20 @@ x_1\\ x_2
 <p>La méthode OLS (<em>Ordinary Least Squares</em>) minimise la somme des carrés des résidus (cf.&nbsp;exercice 3).</p>
 </div>
 <div class="fragment">
-<div id="9ab1884a" class="cell" data-execution_count="12">
+<div id="0d2ff885" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.ols(formula<span class="op">=</span><span class="st">"body_mass_g ~ flipper_length_mm"</span>, data<span class="op">=</span>df).fit()</span></code></pre></div>
 </div>
 </div>
 <div class="fragment">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div id="4dab4c3c" class="cell" data-execution_count="13">
+<div id="d6aea587" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.rsquared</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>np.float64(0.7589925193571178)</code></pre>
 </div>
 </div>
-<div id="29c53bba" class="cell" data-execution_count="14">
+<div id="126c650f" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.params</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>Intercept           -5780.831358
@@ -613,7 +613,7 @@ dtype: float64</code></pre>
 <section id="régression-linéaire-simple-22" class="slide level2 tiny-slide">
 <h2>Régression linéaire simple (2/2)</h2>
 <p>❓ Quelles seraient les masses de ces trois manchots d’après le modèle ?</p>
-<div id="fac13749" class="cell" data-execution_count="15">
+<div id="483bc937" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a>new_data <span class="op">=</span> pd.DataFrame({<span class="st">'flipper_length_mm'</span>:[<span class="dv">183</span>, <span class="fl">223.4</span>, <span class="fl">201.2</span>]})</span>
 <span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a>new_data</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
@@ -660,7 +660,7 @@ dtype: float64</code></pre>
 </div>
 <div class="fragment">
 <p>On utilise <code>predict()</code> :</p>
-<div id="c9784052" class="cell" data-execution_count="16">
+<div id="f47cf982" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.predict(new_data)</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>0    3311.627294
