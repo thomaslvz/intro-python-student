@@ -229,7 +229,7 @@
 <p>Dans ce cours, nous utilisons uniquement la fonction <code>minimize</code> du sous-module <code>optimize</code> de <code>SciPy</code>.</p>
 </div>
 <div class="fragment">
-<div id="677468b5" class="cell" data-execution_count="1">
+<div id="1e81b0f5" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize  <span class="co"># SciPy</span></span></code></pre></div>
 </div>
 </div>
@@ -247,7 +247,7 @@
 <p>En optimisation, la fonction à minimiser s’appelle la <strong>fonction objectif</strong>.</p>
 </div>
 <div class="fragment">
-<div id="1cdaf289" class="cell" data-execution_count="2">
+<div id="d5b7b17a" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
 <span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
@@ -276,7 +276,7 @@
 <ul>
 <li class="fragment"><p>💡 <code>minimize</code> cherche un minimum. Si on veut maximiser une fonction, on minimise son opposé.</p></li>
 <li class="fragment"><p>On a accès à chaque élément du résultat, via le nom de l’attribut :</p>
-<div id="10ad12bf" class="cell" data-execution_count="3">
+<div id="532dbcaf" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> minimize(objective, x0<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.x)  <span class="co"># valeur de x au minimum</span></span>
@@ -289,7 +289,7 @@ True</code></pre>
 </div>
 </div></li>
 <li class="fragment"><p>Le minimum <code>result.x</code> est stocké sous forme de <code>ndarray</code> NumPy (=liste).</p>
-<div id="09861e28" class="cell" data-execution_count="4">
+<div id="ff026570" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.x[<span class="dv">0</span>])</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3.0000000283269603</code></pre>
@@ -320,7 +320,7 @@ x_1\\ x_2
 </div>
 <div class="fragment">
 <p>afin d’être homogène avec la notion de <code>ndarray</code> NumPy (ou de liste python) :</p>
-<div id="efb1476a" class="cell" data-execution_count="5">
+<div id="68de8f3c" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
 <span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (x[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">4</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span></span></code></pre></div>
 </div>
@@ -328,7 +328,7 @@ x_1\\ x_2
 </section>
 <section id="optimisation-libre-fonction-de-plusieurs-variables-22" class="slide level2 tiny-slide">
 <h2>Optimisation libre : fonction de plusieurs variables (2/2)</h2>
-<div id="80e2bcee" class="cell" data-execution_count="6">
+<div id="bbbb0ad0" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
 <span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
@@ -374,7 +374,7 @@ x_1\\ x_2
 \begin{aligned}
 \min_{x_1,x_2} \quad &amp; \left( x_1 -4 \right)^2 + \left(x_2-3\right)^2\\
 \text{s.c.} \quad &amp; x_1+x_2  \leq 4 \\
-&amp; x_1 - x_2 = 0\\
+&amp; x_1 = x_2\\
 &amp; x_1 \geq 0, x_2 \geq 0
 \end{aligned}
 \]</span></p>
@@ -400,29 +400,39 @@ x_1\\ x_2
 </ul>
 </div><div class="column small fragment" style="width:40%;">
 <p>🎯 Avec Scipy :</p>
-<div id="798142f5" class="cell" data-execution_count="7">
+<div id="f3592e67" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x):</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> (x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">4</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (x[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">3</span>)<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> constraint1(x):</span>
-<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> x[<span class="dv">1</span>] <span class="op">+</span> <span class="dv">6</span></span>
-<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> constraint2(x):</span>
-<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">-</span>x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> x[<span class="dv">1</span>] <span class="op">+</span> <span class="dv">6</span></span>
-<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>minimize(objective, </span>
-<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>         x0<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>], </span>
-<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a>         constraints<span class="op">=</span>[{<span class="st">'type'</span>: <span class="st">'ineq'</span>, <span class="st">'fun'</span>: constraint1},</span>
-<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a>                      {<span class="st">'type'</span>: <span class="st">'eq'</span>, <span class="st">'fun'</span>: constraint2}],</span>
-<span id="cb11-11"><a href="" aria-hidden="true" tabindex="-1"></a>         bounds<span class="op">=</span>[(<span class="dv">0</span>, <span class="va">None</span>), (<span class="dv">0</span>, <span class="va">None</span>)])</span></code></pre></div>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">4</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (x[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">3</span>) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> constraint1(x):</span>
+<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">4</span> <span class="op">-</span> x[<span class="dv">0</span>] <span class="op">-</span> x[<span class="dv">1</span>]</span>
+<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> constraint2(x):</span>
+<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x[<span class="dv">0</span>] <span class="op">-</span> x[<span class="dv">1</span>]</span>
+<span id="cb11-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="" aria-hidden="true" tabindex="-1"></a>minimize(</span>
+<span id="cb11-14"><a href="" aria-hidden="true" tabindex="-1"></a>    objective,</span>
+<span id="cb11-15"><a href="" aria-hidden="true" tabindex="-1"></a>    x0<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb11-16"><a href="" aria-hidden="true" tabindex="-1"></a>    constraints<span class="op">=</span>[</span>
+<span id="cb11-17"><a href="" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"type"</span>: <span class="st">"ineq"</span>, <span class="st">"fun"</span>: constraint1},</span>
+<span id="cb11-18"><a href="" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"type"</span>: <span class="st">"eq"</span>, <span class="st">"fun"</span>: constraint2},</span>
+<span id="cb11-19"><a href="" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb11-20"><a href="" aria-hidden="true" tabindex="-1"></a>    bounds<span class="op">=</span>[(<span class="dv">0</span>, <span class="va">None</span>), (<span class="dv">0</span>, <span class="va">None</span>)],</span>
+<span id="cb11-21"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>     message: Optimization terminated successfully
      success: True
       status: 0
-         fun: 3.2
-           x: [ 3.200e+00  1.400e+00]
-         nit: 4
-         jac: [-1.600e+00 -3.200e+00]
-        nfev: 12
-        njev: 4
- multipliers: [ 1.600e+00  0.000e+00]</code></pre>
+         fun: 4.999999999999746
+           x: [ 2.000e+00  2.000e+00]
+         nit: 2
+         jac: [-4.000e+00 -2.000e+00]
+        nfev: 6
+        njev: 2
+ multipliers: [-1.000e+00  3.000e+00]</code></pre>
 </div>
 </div>
 </div></div>
@@ -435,7 +445,7 @@ x_1\\ x_2
 <section id="importer-statsmodels" class="slide level2">
 <h2>Importer <code>statsmodels</code></h2>
 <p>La manière la plus intuitive de réaliser des régressions est d’utiliser le “formula API” de <code>statsmodels</code> :</p>
-<div id="5f99a965" class="cell" data-execution_count="8">
+<div id="2e204112" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -451,7 +461,7 @@ x_1\\ x_2
 <div class="fragment">
 <div class="columns">
 <div class="column" style="width:78%;">
-<div id="c2af2955" class="cell" data-execution_count="10">
+<div id="04cebbb8" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
@@ -545,7 +555,7 @@ x_1\\ x_2
 <p><br> <br> ❓ Etudions le lien entre <code>body_mass_g</code> et la <code>bill_length_mm</code>.</p>
 </div>
 </div><div class="column fragment" data-fragment-index="2" style="width:40%;">
-<div id="30cd1dfd" class="cell" data-execution_count="11">
+<div id="461aa42d" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>sns.pairplot(df)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -564,20 +574,20 @@ x_1\\ x_2
 <p>La méthode OLS (<em>Ordinary Least Squares</em>) minimise la somme des carrés des résidus (cf.&nbsp;exercice 3).</p>
 </div>
 <div class="fragment">
-<div id="6c0cae73" class="cell" data-execution_count="12">
+<div id="9ab1884a" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.ols(formula<span class="op">=</span><span class="st">"body_mass_g ~ flipper_length_mm"</span>, data<span class="op">=</span>df).fit()</span></code></pre></div>
 </div>
 </div>
 <div class="fragment">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div id="72c99363" class="cell" data-execution_count="13">
+<div id="4dab4c3c" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.rsquared</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>np.float64(0.7589925193571178)</code></pre>
 </div>
 </div>
-<div id="15252820" class="cell" data-execution_count="14">
+<div id="29c53bba" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.params</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>Intercept           -5780.831358
@@ -603,7 +613,7 @@ dtype: float64</code></pre>
 <section id="régression-linéaire-simple-22" class="slide level2 tiny-slide">
 <h2>Régression linéaire simple (2/2)</h2>
 <p>❓ Quelles seraient les masses de ces trois manchots d’après le modèle ?</p>
-<div id="c29f84cd" class="cell" data-execution_count="15">
+<div id="fac13749" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a>new_data <span class="op">=</span> pd.DataFrame({<span class="st">'flipper_length_mm'</span>:[<span class="dv">183</span>, <span class="fl">223.4</span>, <span class="fl">201.2</span>]})</span>
 <span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a>new_data</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
@@ -650,7 +660,7 @@ dtype: float64</code></pre>
 </div>
 <div class="fragment">
 <p>On utilise <code>predict()</code> :</p>
-<div id="cec31be1" class="cell" data-execution_count="16">
+<div id="c9784052" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a>model.predict(new_data)</span></code></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>0    3311.627294
