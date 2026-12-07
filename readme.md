@@ -73,6 +73,10 @@ C'est possible, mais à **chaque fois** que vous voulez travailler sur un ordina
 
 Votre dossier `intro-python` est conservé d'un ordinateur à l'autre, sur tout le réseau UGA.
 
+### Je n'arrive pas à installer Anaconda / Miniconda sur l'ordinateur
+
+Si l'installation d'Anaconda **et** de Miniconda sont impossibles, vous pouvez vous rabattre sur une solution de secours, et exécuter [JupyterLab 100% en ligne](https://thomaslvz.github.io/intro-python-jupyterlab/lab/index.html) depuis n'importe quel ordinateur. Cela donne accès à tous les TD, mais vous ne conservez pas vos modifications et votre dossier de travail. C'est un peu plus lent qu'avec Python installé sur l'ordinateur, mais cela permet de refaire les TDs sans problème.
+
 ### Comment lancer JupyterLab ?
 
 Si vous (re)faites un TD, suivez les instructions du TD.
