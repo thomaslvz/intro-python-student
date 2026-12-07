@@ -1,0 +1,16 @@
+# Social networks
+facebook.com
+instagram.com
+tiktok.com
+x.com
+
+# LLM
+chatgpt.com
+openai.com
+claude.ia
+claude.com
+mistral.ai
+gemini.google.fr
+gemini.google.com
+palantir.com
+copilot.com
