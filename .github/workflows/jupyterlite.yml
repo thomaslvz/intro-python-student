@@ -27,7 +27,7 @@ jobs:
       - name: Checkout JupyterLite repository
         uses: actions/checkout@v4
         with:
-          repository: YOUR_USERNAME/jupyterlite
+          repository: thomaslvz/intro-python-jupyterlab
           token: ${{ secrets.JUPYTERLITE_TOKEN }}
           path: jupyterlite
           ref: main
