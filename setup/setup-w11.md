@@ -10,8 +10,8 @@ Dans le menu Windows, cherchez "Anaconda PowerShell Prompt". Si vous le trouvez,
 
 Si vous ne le trouvez pas, il faut l'installer :
 
-- Téléchargez Anaconda ou Miniconda depuis le [site officiel](https://www.anaconda.com/download/success). Les deux distribution fonctionnent, mais Anaconda prend plus de place sur votre disque dur.
-- Lancez l'installation en laissant les options par défau.t
+- Téléchargez Anaconda ou Miniconda depuis le [site officiel](https://www.anaconda.com/download/success). Les deux distribution fonctionnent, mais Anaconda prend plus de place sur votre disque dur. Si plusieurs fichiers sont disponibles, prendre la version `x86_64`.
+- Lancez l'installation en laissant les options par défaut. Sur la dernière étape à la fin de l'installation, décochez les 2 cases proposées et cliquez sur _Finish_.
 - Quand c'est terminé, vérifiez qu'Anaconda PowerShell Prompt est disponible dans les applications de l'ordinateur
 
 ## Etape 2 : Configuration des éléments du cours
