@@ -133,9 +133,10 @@ Voici un exercice de synthèse où vous êtes moins guidé.e que d'habitude. Sui
    3. _Quel est le montant moyen de l'addition pour ces tables ?_
    4. _Quel est le montant total de pourboires sur toutes ces tables ?_
    5. _Combien y a-t-il de tables ayant donné strictement plus de 3€ de pourboire ? entre 3 et 4€ inclus ?_
-   6. _Comment visualiser la répartition des pourboires de l'ensemble des tables ?_
-   7. _Si on ne regarde que les repas du dimanche (day `Sun`), quel est le montant total de pourboires ?_
-   8. _Y a-t-il plus de fumeurs ou de non fumeurs ?_
-   9. _Quel est le Chiffre d'Affaires facturé lors du repas du soir ? lors du repas du matin ?_
-   10. _Représenter chacune des deux dernières réponses sur un graphique adapté (1 graphique par réponse)._
-   11. _Peut on observer une relation entre le montant de l'addition et le montant du pourboire ? Si oui, proposer un modèle adapté._
+   6. _Afficher les tables ayant donnné plus de 6€ de pourboire._
+   7. _Comment visualiser la répartition des pourboires de l'ensemble des tables ?_
+   8. _Si on ne regarde que les repas du dimanche (day `Sun`), quel est le montant total de pourboires ?_
+   9. _Y a-t-il plus de fumeurs ou de non fumeurs ?_
+   10. _Quel est le Chiffre d'Affaires total facturé lors des repas du soir ? lors des repas du matin ?_
+   11. _Représenter cette dernière réponse sur un graphique adapté._
+   12. _Peut on observer une relation entre le montant de l'addition et le montant du pourboire ? Si oui, proposer un modèle adapté._
