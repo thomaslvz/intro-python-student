@@ -113,9 +113,9 @@ $CustomBootstrap = {
         #change public link below
         $archiveUrl = "https://cloud.univ-grenoble-alpes.fr/s/5Je6FSpiALSimYd/download"
 
-        $archiveName = [System.IO.Path]::GetFileName(([uri]$archiveUrl).AbsolutePath)
-        $archivePath = Join-Path $workingDirectory $archiveName
-        $destinationPath = Join-Path $workingDirectory ([System.IO.Path]::GetFileNameWithoutExtension($archiveName))
+        $archiveName = "td_solutions"
+        $archivePath = Join-Path $workingDirectory "$archiveName.zip"
+        $extractPath = Join-Path $workingDirectory $archiveName
 
         Invoke-WebRequest `
             -Uri $archiveUrl `
@@ -124,8 +124,9 @@ $CustomBootstrap = {
 
         Expand-Archive `
             -Path $archivePath `
-            -DestinationPath $destinationPath `
+            -DestinationPath $extractPath `
             -Force
+
     }
     finally {
         Remove-Item $archivePath -Force
