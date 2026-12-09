@@ -89,10 +89,12 @@ Vous trouverez [ici](fiche_revision.md) la liste des compétences importantes ab
     <details>
     <summary>Autoentrainement Visualisation de données</summary>
 
+  > Pour cet exercice, vous avez besoin d'une feuille et d'un stylo.
+
   Sans regarder le cours, pour chacune des situations ci-dessous :
   1. Décrire la situation (ex: "une variable catégorielle", "deux variables numériques non ordonnées", etc.)
   2. Nommer la visualisation adéquate : `scatterplot`, `barplot`, `lineplot`, etc.
-  3.
+  3. Représenter visuelement le graphique adapté sur une feuille
   4. Deviner la syntaxe de tracé avec pandas
 
     <br>
@@ -104,6 +106,8 @@ Vous trouverez [ici](fiche_revision.md) la liste des compétences importantes ab
   | Situation D                                                                          | Situation E                                                                                 |
   | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
   | ![](https://github.com/holtzy/data_to_viz/blob/master/img/table/OneCat.png?raw=true) | ![](https://github.com/holtzy/data_to_viz/blob/master/img/table/TwoNumOrdered.png?raw=true) |
+
+  Solution de l'exercice : cf. [cours n°7](https://thomaslvz.github.io/intro-python-student/07_Dataviz#/data-visualization-avec-pandas)
 
     </details>
 
