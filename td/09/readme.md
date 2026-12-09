@@ -129,7 +129,7 @@ Voici un exercice de synthèse où vous êtes moins guidé.e que d'habitude. Sui
    Ce DataFrame contient des données issues d'un restaurant : chaque ligne correspond à un ticket client, avec le montant total de l'addition, le montant du pourboire (`tip`), et des infos sur la personne qui a payé ainsi que la table facturée.
 6. Dans la suite du notebook, créer autant de cellules de code ou de texte markdown que nécessaire, afin de documenter une analyse de données. Cette analyse de données répondra aux questions suivantes :
    1. _Combien de transactions sont étudiées ?_
-   2. _Y a-t-il des doublons dans ce jeu de données ? Si oui, les enlever._
+   2. _Y a-t-il des données manquantes dans ce jeu de données ? Si oui, les enlever._
    3. _Quel est le montant moyen de l'addition pour ces tables ?_
    4. _Quel est le montant total de pourboires sur toutes ces tables ?_
    5. _Combien y a-t-il de tables ayant donné strictement plus de 3€ de pourboire ? entre 3 et 4€ inclus ?_
