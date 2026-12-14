@@ -154,8 +154,8 @@ Write-Host "Downloading exam files..."
 $ResourcesDirectory = Join-Path (Get-Location).Path "exam"
 $Resources = @(
     [PSCustomObject]@{
-        Url      = "https://cloud.univ-grenoble-alpes.fr/s/RR4ixtQMRgGypAH/download"
-        FileName = "data_prenoms_clean.csv"
+        Url      = "https://cloud.univ-grenoble-alpes.fr/s/b3rd22QAQdS4kyc/download"
+        FileName = "data_prenoms_clean.zip"
     }
     [PSCustomObject]@{
         Url      =  "https://cloud.univ-grenoble-alpes.fr/s/xtQZ6WHDP4FPbZn/download"
