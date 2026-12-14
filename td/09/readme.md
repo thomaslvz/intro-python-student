@@ -107,7 +107,7 @@ Vous trouverez [ici](fiche_revision.md) la liste des compétences importantes ab
   | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
   | ![](https://github.com/holtzy/data_to_viz/blob/master/img/table/OneCat.png?raw=true) | ![](https://github.com/holtzy/data_to_viz/blob/master/img/table/TwoNumOrdered.png?raw=true) |
 
-  Solution de l'exercice : cf. [cours n°7](https://thomaslvz.github.io/intro-python-student/07_Dataviz#/data-visualization-avec-pandas)
+  Solution de l'exercice : cf. [cours n°7](https://thomaslvz.github.io/intro-python-student/slides/07_Dataviz#/data-visualization-avec-pandas)
 
     </details>
 
