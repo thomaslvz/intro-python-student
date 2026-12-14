@@ -58,6 +58,6 @@ Ils sont à réaliser un-par-un dans _JupyterLab_ en ouvrant les notebooks dédi
 - `01_numpy_boolean_indexing.ipynb` : pratique du Boolean indexing avec Numpy ;
 - `02_pandas_basics.ipynb` : découverte de pandas (types et sélection de donnée) ;
 - `03_pandas_csv_exploration.ipynb` : utilisation de pandas sur de la donnée existante ;
-- `04_titanic_data.ppynb` (exercice optionnel) : idem.
+- `04_titanic_data.ipynb` (exercice optionnel) : idem.
 
 Vous pouvez fermer _JupyterLab_ quand vous avez terminé, en **quittant le Terminal**.
