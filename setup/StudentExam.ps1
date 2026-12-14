@@ -3,38 +3,52 @@
 # =============================================================================
 #
 # Creates and manages an isolated student exam session:
-#   1. Locate Firefox and load the remote network restrictions.
-#   2. Create the temporary session directory.
-#   3. Run the course setup script and activate the required Conda environment.
-#   4. Optionally execute a Python bootstrap script.
-#   5. Configure the dedicated Firefox profile with a PAC proxy and uBlock Origin.
-#   6. Start JupyterLab and wait until its API is ready.
-#   7. Open JupyterLab in Firefox and wait for the session to end.
-#   8. Stop JupyterLab and remove temporary files when it is safe to do so.
+#   1. Locate Firefox and prepare a temporary session directory.
+#   2. Optionally download and execute a remote bootstrap script.
+#   3. Configure a dedicated Firefox profile and install extensions.
+#   4. Start JupyterLab using the configured Python interpreter.
+#   5. Open JupyterLab in Firefox and wait for the session to end.
+#   6. Stop JupyterLab and remove temporary files when it is safe to do so.
 #
 # The student's regular Firefox profile is never modified.
 #
-# Remote repository layout:
-#   setup/check-setup.ps1
-#   setup/blocked-domains.txt
+# Parameters:
+#   -BootstrapUrl <URL>
+#       Optional URL of a PowerShell bootstrap script.
+#       The script is downloaded and dot-sourced before Firefox configuration.
+#       It can configure Python/Conda, change the working directory and
+#       prepare the course environment.
+#
+#       If omitted, the launcher uses the current working directory and
+#       the Python interpreter available in PATH.
+#
+#   -KeepWebBrowsers
+#       Optional : if used, will keep existing web browsers opened. Else, all processes are killed.
 #
 # Configuration:
-#   Update $RepoBaseUrl and $EnvironmentName below before distributing.
+#   Update $RepoBaseUrl and $FirefoxExtensions below before distributing.
 #
-# Optional parameter:
-#   -bootstrap_script <URL>
-#       URL of a Python script to download and execute after Conda activation,
-#       immediately before configuring the temporary Firefox profile.
-#       Omit the parameter to skip this step.
+# Usage:
+#   Open Anaconda PowerShell Prompt and execute command below.
+#   /!\ replace public URLs first /!\
+#   - To use with bootstrap script:
+#       Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; $ScriptPath = Join-Path $env:TEMP "script.ps1"; Invoke-WebRequest -Uri 'REPLACE W/ STUDENTEXAM SCRIPT PUBLIC URL' -OutFile $ScriptPath; & $ScriptPath -BootstrapUrl "REPLACE W/ BOOTSTRAP SCRIPT PUBLIC URL"
+#   - To use without bootstrap script:
+#       Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; $ScriptPath = Join-Path $env:TEMP "script.ps1"; Invoke-WebRequest -Uri 'REPLACE W/ STUDENTEXAM SCRIPT PUBLIC URL' -OutFile $ScriptPath; & $ScriptPath
 #
 # Notes:
-#   - The course setup script is dot-sourced so its working-directory changes
-#     and variables remain available to the rest of this script.
+#   - The bootstrap script runs in the launcher's scope, so its variables
+#     and working-directory changes remain available.
+#   - Python must provide JupyterLab if no bootstrap script is supplied.
 #   - The temporary Firefox profile is preserved if its process cannot be
-#     identified reliably. This avoids deleting files still in use.
+#     identified reliably.
 #   - JupyterLab is bound to localhost and protected by a random session token.
 # =============================================================================
 
+param(
+    [string]$BootstrapUrl,
+    [switch]$KeepWebBrowsers
+)
 
 $ErrorActionPreference = "Stop"
 
@@ -42,8 +56,8 @@ $ErrorActionPreference = "Stop"
 # -----------------------------------------------------------------------------
 # Configuration
 # -----------------------------------------------------------------------------
-$repoBaseUrl = "https://raw.githubusercontent.com/thomaslvz/intro-python-student/main" # No trailing slash
-$EnvironmentName = "intro-python-feg-l3"
+$repoBaseUrl = "https://github.com/thomaslvz/intro-python-student/raw/refs/heads/main" # No trailing slash
+$RepoBaseUrl = $RepoBaseUrl.TrimEnd("/")
 
 $JupyterStartupTimeout = 90
 $FirefoxStartupTimeout = 30
@@ -58,11 +72,7 @@ $FirefoxExtensions = @(
     },
     @{
         Id  = "student-session@example.org"
-        Url = "$RepoBaseUrl/setup/exam-ff-extension-1.0.0.xpi"
-    },
-    @{
-        Id  = "Google_AI_Overviews_Blocker@zachbarnes.dev"
-        Url = "https://addons.mozilla.org/firefox/downloads/file/5234636/hide_google_ai_overviews-1.7.2.xpi"
+        Url = "https://github.com/thomaslvz/intro-python-student/raw/refs/heads/main/setup/StudentExamSession-2.2.0.xpi"
     }
     # Example:
     # @{
@@ -71,68 +81,14 @@ $FirefoxExtensions = @(
     # }
 )
 
+# HTML page displayed when Firefox starts (leave empty if not needed)
+$StartupUrl = "https://thomaslvz.github.io/intro-python-student/exam_welcome"
 
-# Custom PowerShell commands
-# Executed after Conda activation and before Firefox profile configuration.
-$CustomBootstrap = {
-    # Example: install additional Python packages
-    # & $pythonPath -m pip install pandas numpy
-
-    # Example: execute a Python script with arguments
-    # & $pythonPath "C:\scripts\bootstrap.py" --mode exam --verbose
-
-    # Example: set an environment variable
-    # $env:MY_VARIABLE = "my_value"
-
-
-    #Download TDs
-    $scriptPath = Join-Path $workingDirectory "bootstrap.py"
-    try {
-        Invoke-WebRequest `
-            -Uri "$RepoBaseUrl/setup/bootstrap.py" `
-            -OutFile $scriptPath `
-            -ErrorAction Stop
-
-        & $pythonPath $scriptPath td-01 td-02 td-03 td-04 td-05 td-06 td-07 td-08 td-09 --force-keep
-
-        if ($LASTEXITCODE -ne 0) {
-            throw "Bootstrap script failed (exit code: $LASTEXITCODE)."
-        }
-    }
-    finally {
-        Remove-Item $scriptPath -Force -ErrorAction SilentlyContinue
-    }
-
-    #Create exam directory
-    $examPath = Join-Path $workingDirectory "exam"
-
-    New-Item -ItemType Directory -Path $examPath -Force | Out-Null
-
-    #Download Solutions
-    try {
-        #change public link below
-        $archiveUrl = "https://cloud.univ-grenoble-alpes.fr/s/5Je6FSpiALSimYd/download"
-
-        $archiveName = "td_solutions"
-        $archivePath = Join-Path $workingDirectory "$archiveName.zip"
-        $extractPath = Join-Path $workingDirectory $archiveName
-
-        Invoke-WebRequest `
-            -Uri $archiveUrl `
-            -OutFile $archivePath `
-            -ErrorAction Stop
-
-        Expand-Archive `
-            -Path $archivePath `
-            -DestinationPath $extractPath `
-            -Force
-
-    }
-    finally {
-        Remove-Item $archivePath -Force
-    }
-
-}
+# Additional URLs to open in Firefox
+# replace with $CustomUrls = @() if no additionnal URLs
+$CustomUrls = @(
+    "https://github.com/thomaslvz/intro-python-student/blob/main/readme.md"
+)
 
 # -----------------------------------------------------------------------------
 # Helper functions
@@ -351,34 +307,54 @@ function Remove-SessionDirectory {
     }
 }
 
+function Close-WebBrowsers {
+    $browserProcessNames = @(
+        "firefox",
+        "chrome",
+        "msedge",
+        "brave",
+        "opera",
+        "vivaldi",
+        "iexplore"
+    )
+
+    Write-Host "Closing running web browsers..."
+
+    $processes = @(
+        Get-Process -Name $browserProcessNames -ErrorAction SilentlyContinue
+    )
+
+    foreach ($process in $processes) {
+        try {
+            Stop-Process -Id $process.Id -Force -ErrorAction Stop
+            Write-Host "Closed: $($process.ProcessName) (PID: $($process.Id))"
+        }
+        catch {
+            Write-Warning "Unable to close $($process.ProcessName): $_"
+        }
+    }
+
+    Start-Sleep -Seconds 2
+
+    $remainingProcesses = @(
+        Get-Process -Name $browserProcessNames -ErrorAction SilentlyContinue
+    )
+
+    if ($remainingProcesses.Count -gt 0) {
+        $names = ($remainingProcesses.ProcessName | Sort-Object -Unique) -join ", "
+        throw "Some browser processes are still running: $names"
+    }
+
+    Write-Host "All detected web browsers have been closed."
+}
 
 # -----------------------------------------------------------------------------
 # Locate Firefox and load remote configuration
 # -----------------------------------------------------------------------------
 
-$firefox = Find-FirefoxExecutable
+$firefoxPath = Find-FirefoxExecutable
 
-$RepoBaseUrl = $RepoBaseUrl.TrimEnd("/")
 $checkSetupUrl = "$RepoBaseUrl/setup/check-setup.ps1"
-$blockedDomainsUrl = "$RepoBaseUrl/setup/blocked-domains.txt"
-
-Write-Host "Loading blocked domains..."
-
-$blockedDomains = @(
-    (Invoke-RestMethod -Uri $blockedDomainsUrl -ErrorAction Stop) -split "`r?`n" |
-        ForEach-Object { $_.Trim().ToLowerInvariant() } |
-        Where-Object {
-            $_ -and
-            -not $_.StartsWith("#") -and
-            $_ -match '^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$'
-        }
-)
-
-if ($blockedDomains.Count -eq 0) {
-    throw "The remote blocked-domains list is empty or unavailable."
-}
-
-Write-Host "Loaded $($blockedDomains.Count) blocked domains."
 
 
 # -----------------------------------------------------------------------------
@@ -401,68 +377,63 @@ Write-Host "Session created: $sessionId"
 
 try {
     # -------------------------------------------------------------------------
-    # Run course setup and initialize Conda
+    # Initialize the working environment
     # -------------------------------------------------------------------------
-
-    Write-Host ""
-    Write-Host "Preparing the exam environment..."
-
-    $checkSetupPath = Join-Path $sessionPath "check-setup.ps1"
-
-    Write-Host "Downloading check-setup script..."
-
-    Invoke-WebRequest `
-        -Uri $checkSetupUrl `
-        -OutFile $checkSetupPath `
-        -ErrorAction Stop
-
-    Write-Host "Executing check-setup script..."
-
-    # Keep dot-sourcing at script scope: the setup script may change the
-    # current directory and define variables needed by the exam environment.
-    $null = . $checkSetupPath
 
     $workingDirectory = (Get-Location).Path
-    Write-Host "Working directory: $workingDirectory"
 
-    Write-Host "Activating Conda environment: $EnvironmentName"
-
-    $condaHook = (& conda shell.powershell hook | Out-String)
-
-    if ($LASTEXITCODE -ne 0 -or -not $condaHook.Trim()) {
-        throw "Unable to initialize the Conda PowerShell hook."
-    }
-
-    Invoke-Expression $condaHook
-
-    $null = conda activate $EnvironmentName
-
-    if (-not $env:CONDA_PREFIX) {
-        throw "Conda environment activation failed."
-    }
-
-    Write-Host "Active Conda environment: $env:CONDA_DEFAULT_ENV"
-
-    $pythonPath = (Get-Command python -ErrorAction Stop).Source
-
-
-    # -------------------------------------------------------------------------
-    # Run custom PowerShell commands
-    # -------------------------------------------------------------------------
-
-    if ($CustomBootstrap) {
+    if ($BootstrapUrl) {
 
         Write-Host ""
-        Write-Host "Executing custom bootstrap commands..."
+        Write-Host "Preparing the exam environment..."
 
-        # Dot-sourcing executes the script block in the current scope.
-        # Variables created or modified by these commands remain available
-        # to the rest of the launcher.
-        . $CustomBootstrap
+        try {
+            # Accepting local or url based bootstrap script
+            $isTemporaryFile = $false
+            if (Test-Path -LiteralPath $BootstrapUrl -PathType Leaf) {
+                # Local file
+#                $BootstrapUrl = (Resolve-Path -LiteralPath $BootstrapUrl).Path
+                $bootstrapPath = Join-Path $sessionPath "bootstrap.ps1"
+                Copy-Item -LiteralPath $BootstrapUrl -Destination $bootstrapPath -Force
+                Write-Host "Using local bootstrap: $bootstrapPath"
+            }
+            else {
+                # Remote URL
+                $bootstrapPath = Join-Path $sessionPath "bootstrap.ps1"
+                $isTemporaryFile = $true
 
-        Write-Host "Custom bootstrap commands completed."
+                Write-Host "Downloading bootstrap from: $BootstrapUrl"
+                Invoke-WebRequest -Uri $BootstrapUrl -OutFile $bootstrapPath -ErrorAction Stop
+            }
+
+            Write-Host "Executing bootstrap script..."
+
+            # Dot-sourcing preserves variables and directory changes.
+            . $bootstrapPath
+
+            Write-Host "Bootstrap completed."
+        }
+        finally {
+            Remove-Item $bootstrapPath -Force -ErrorAction SilentlyContinue
+        }
+
+        $workingDirectory = (Get-Location).Path
     }
 
+    # Use the Python interpreter configured by the bootstrap script,
+    # or fall back to the interpreter available in PATH.
+    if (-not $pythonPath) {
+        $pythonCommand = Get-Command python -ErrorAction Stop
+        $pythonPath = $pythonCommand.Source
+    }
+
+    if (-not (Test-Path -LiteralPath $pythonPath)) {
+        throw "Python interpreter not found: $pythonPath"
+    }
+
+    Write-Host ""
+    Write-Host "Working directory: $workingDirectory"
+    Write-Host "Python interpreter: $pythonPath"
 
     # -------------------------------------------------------------------------
     # Configure the dedicated Firefox profile
@@ -471,38 +442,12 @@ try {
     Write-Host ""
     Write-Host "Configuring Firefox profile..."
 
-    # Create a PAC file that routes blocked domains to a non-routable local
-    # proxy endpoint. All other destinations continue to use a direct
-    # connection.
-    $pacPath = Join-Path $profilePath "proxy.pac"
-    $domainsJson = ConvertTo-Json -InputObject @($blockedDomains) -Compress
-
-    $pacContent = @"
-var blockedDomains = $domainsJson;
-
-function FindProxyForURL(url, host) {
-    host = host.toLowerCase();
-
-    for (var i = 0; i < blockedDomains.length; i++) {
-        var domain = blockedDomains[i];
-
-        if (host === domain || dnsDomainIs(host, "." + domain)) {
-            return "PROXY 127.0.0.1:9";
-        }
-    }
-
-    return "DIRECT";
-}
-"@
-
-    Set-Content -Path $pacPath -Value $pacContent -Encoding UTF8
-
-    $pacUri = ([System.Uri]::new($pacPath)).AbsoluteUri
-
-    # Apply the PAC configuration and allow the profile's extension to load.
     $userJsContent = @"
-user_pref("network.proxy.type", 2);
-user_pref("network.proxy.autoconfig_url", "$pacUri");
+user_pref("browser.translations.automaticallyPopup", false);
+user_pref("browser.translations.panelShown", true);
+
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("trailhead.firstrun.branches", "nofirstrun-empty");
 
 user_pref("extensions.autoDisableScopes", 0);
 "@
@@ -572,8 +517,7 @@ user_pref("extensions.autoDisableScopes", 0);
 
     Write-Host "JupyterLab process started (PID: $jupyterProcessId)."
 
-    Write-Host ""
-    Write-Host "Preparing your workspace..." -ForegroundColor Cyan
+    Write-Host "Checking JupyterLab..."
 
     Wait-ForJupyterLab `
         -ProcessId $jupyterProcessId `
@@ -583,8 +527,7 @@ user_pref("extensions.autoDisableScopes", 0);
         -TimeoutSeconds $JupyterStartupTimeout
 
     Write-Host ""
-    Write-Host "Workspace ready!" -ForegroundColor Green
-    Write-Host "Exam environment is active."
+    Write-Host "Exam environment is active." -ForegroundColor Green
     Write-Host "JupyterLab PID: $jupyterProcessId"
     Write-Host "JupyterLab URL: $jupyterUrl"
 
@@ -593,20 +536,41 @@ user_pref("extensions.autoDisableScopes", 0);
     # Launch Firefox with the temporary profile
     # -------------------------------------------------------------------------
 
+    # Closing existing web browers
+    if (-not $KeepWebBrowsers) {
+        Close-WebBrowsers
+    }
+    else {
+        Write-Host "Keeping existing web browsers open."
+    }
+
+
+    # Starting Firefox
     Write-Host ""
     Write-Host "Starting Firefox..."
     Write-Host "Opening: $jupyterUrl"
 
     $firefoxArguments = @(
-        "-no-remote",
-        "-profile",
-        "`"$profilePath`"",
-        "-new-window",
-        "`"$jupyterUrl`""
+        "-no-remote"
+        "-profile"
+        $profilePath
+        "-new-window"
+        $jupyterUrl
     )
 
+    foreach ($url in $CustomUrls) {
+        if (-not [string]::IsNullOrWhiteSpace($url)) {
+            $firefoxArguments += @("-new-tab", $url)
+        }
+    }
+
+    # Open the startup page last so that Firefox normally selects it.
+    if (-not [string]::IsNullOrWhiteSpace($StartupUrl)) {
+        $firefoxArguments += @("-new-tab", $StartupUrl)
+    }
+
     $firefoxProcess = Start-Process `
-        -FilePath $firefox `
+        -FilePath $firefoxPath `
         -ArgumentList $firefoxArguments `
         -PassThru
 
@@ -645,7 +609,7 @@ user_pref("extensions.autoDisableScopes", 0);
     $safeToDelete = $true
 
     Write-Host ""
-    Write-Host "Student session is running."
+    Write-Host "Student session is running." -ForegroundColor Green
     Write-Host "Close Firefox to end your session."
 
     # Firefox can use multiple processes for one profile. Wait until none of
@@ -678,5 +642,5 @@ finally {
         Write-Warning "Profile preserved because Firefox termination could not be verified."
     }
 
-    Write-Host "Session ended."
+    Write-Host "Session ended." -ForegroundColor Green
 }
