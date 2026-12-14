@@ -273,7 +273,7 @@ def main(resources, force_keep=False):
         )
 
     print()
-    print("Toutes les opérations sont terminées.")
+    print("Toutes les ressources ont été copiées.")
 
 
 if __name__ == "__main__":
