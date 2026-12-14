@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session d'examen</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+            background: #f3f6fa;
+            color: #17365D;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: min(90%, 670px);
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(23, 54, 93, 0.10);
+        }
+
+        .icon {
+            margin-bottom: 16px;
+            font-size: 48px;
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            font-size: 30px;
+        }
+        h2 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .allowed {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 28px 0;
+            color: #17365D;
+            text-align: left;
+        }
+
+        .allowed h3 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+
+        .allowed ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .instructions {
+            margin: 28px 0;
+            padding: 20px;
+            background: #fff1f1;
+            border: 1px solid #d61515;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .instructions p {
+            margin: 0 0 12px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .instructions p:last-child {
+            margin-bottom: 0;
+        }
+
+        .access-card {
+            padding: 20px;
+            background: #edf5ff;
+            border-radius: 10px;
+        }
+
+        .access-card p {
+            color: #475569;
+            line-height: 1.5;
+        }
+        .confirmation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #17365D;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .confirmation input {
+            width: 18px;
+            height: 18px;
+            accent-color: #17365D;
+            cursor: pointer;
+        }
+
+        .access-button {
+            display: inline-block;
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px 24px;
+            color: white;
+            background: #17365D;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .access-button:hover:not(:disabled) {
+            background: #28558c;
+        }
+
+        .access-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="icon">🖥️</div>
+
+        <h1>Session d'examen</h1>
+
+        <p class="description">
+            Votre dossier <code>📁 intro-python</code> est chargé avec les TD et les corrections.
+        </p>
+        <p class="description">
+            JupyterLab est lancé et ouvert dans un autre onglet.
+        </p>
+
+        <section class="instructions">
+                <h2>Pendant l'examen...</h2>
+            <p>
+                Seul ce navigateur est autorisé.
+            </p>
+            <p>
+                Ne fermez pas Anaconda PowerShell Prompt.
+            </p>
+        </section>
+
+        <section class="allowed">
+            <h2>Autorisé : </h2>
+            <ul>
+                <li>Accéder à vos fichiers dans <code>📁 intro-python</code>.</li>
+                <li>Consulter les TD et corrections.</li>
+                <li>Consulter le site du cours (onglet déjà ouvert ici).</li>
+                <li>Naviguer sur internet.</li>
+            </ul>
+        </section>
+
+        <section class="access-card">
+
+            <label class="confirmation">
+                <input type="checkbox" id="confirmation">
+                J'ai compris les consignes ci-dessus
+            </label>
+
+            <button
+                type="button"
+                id="accessButton"
+                class="access-button"
+                disabled
+            >
+                Je récupère ma copie sur Moodle
+            </button>
+        </section>
+
+        <div class="footer">
+            Environnement de travail StudentExam
+        </div>
+    </main>
+
+    <script>
+        const MOODLE_URL = "https://cours.univ-grenoble-alpes.fr/course/view.php?id=25137#module-816809";
+
+        const confirmation = document.getElementById("confirmation");
+        const accessButton = document.getElementById("accessButton");
+
+        confirmation.addEventListener("change", () => {
+            accessButton.disabled = !confirmation.checked;
+        });
+
+        accessButton.addEventListener("click", () => {
+            if (!confirmation.checked) {
+                return;
+            }
+
+            window.location.href = MOODLE_URL;
+        });
+    </script>
+</body>
+</html>
