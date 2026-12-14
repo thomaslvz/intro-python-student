@@ -1,0 +1,551 @@
+---
+title: "Séance 5 — Fonctionnalités avancées de `NumPy` et découverte de `pandas`"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+---
+
+## Objectifs{.nonincremental}
+
+- Savoir utiliser le *Boolean indexing* avec NumPy
+- Comprendre les deux objets clés de pandas : la **Series** et le **DataFrame**
+- Lire un fichier CSV avec pandas
+- Analyser les attributs d'un DataFrame
+- Dans un DataFrame, sélectionner et modifier des données
+  
+  
+
+# NumPy : sélectionner des données selon des critères{.section-slide}
+
+## Un exemple
+
+```{python}
+#| echo: false
+#| output: false
+
+import numpy as np
+```
+
+
+```{python}
+b = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+```
+
+On sait sélectionner des éléments tableau selon leur position.
+
+. . .
+
+```{python}
+b[1, :2]
+```
+
+. . .
+
+❓ Comment sélectionner des élements selon leur *valeur* ? Par exemple, comment sélectionner tous les éléments supérieurs à 4 ?
+
+. . .
+
+💡 Il faudrait pouvoir **tester** chacune des valeurs : "`valeur > 4`" ?
+
+## Tester toutes les valeurs d'un coup  
+
+Numpy intègre ce type de test : 
+
+. . .
+
+```{python}
+b > 4
+```
+
+. . .
+
+Illustration : 
+
+:::: {.columns}
+::: {.column width="50%"}
+
+<span style="display: inline-flex; align-items: center; gap: 0.5em;">
+`b` : ![](img/numpy-boolean-indexing-1.png){width=5em}
+</span>
+:::
+
+::: {.column width="50%"}
+
+<span style="display: inline-flex; align-items: center; gap: 0.5em;">
+`b > 4` : ![](img/numpy-boolean-indexing-2.png){width=5em}
+</span>
+
+:::
+::::
+
+. . .
+
+C'est comme si NumPy avait bouclé sur chacune des valeurs pour la tester individuellement.
+[(mais en réalité NumPy le fait beaucoup plus rapidement qu'avec une boucle)]{.smaller}
+
+## Filtrer un `array` avec un *masque booléen* 🤯
+
+Le résultat de `b > 4` est comme un **masque**, que l'on peut utiliser dans des **crochets** pour sélectionner des données : cela s'appelle le *boolean indexing*.
+
+. . . 
+
+
+:::: {.columns}
+::: {.column width="50%"}
+
+
+```{python}
+b
+```
+
+```{python}
+b[b > 4]
+```
+
+:::
+
+::: {.column width="50%"}
+
+![](img/numpy-boolean-indexing-3.png)
+
+:::
+::::
+
+## Modifier un `array` avec le *boolean indexing*
+
+On utilise souvent cette méthode pour modifier plusieurs valeurs à la fois selon un critère donné.
+
+. . .
+
+::: {.center .smaller}
+
+![[Source de l'image](https://www.dataquest.io/tutorial/numpy-and-pandas-for-data-analysis/){.external target="_blank"}](img/numpy-boolean-assignment-dataquest.svg){width=90%}
+
+:::
+
+## Combiner plusieurs conditions
+
+
+:::: {.columns}
+::: {.column width="80%" .nonincremental}
+
+On peut combiner plusieurs tests avec :
+
+- l'opérateur `|` (ou),
+- l'opérateur `&` (et),
+- l'opérateur `~` (non),
+- les parenthèses.
+:::
+
+::: {.column width="20%"}
+
+![](img/numpy-boolean-indexing-b.png)
+
+:::
+::::
+
+
+
+. . .
+
+```{python}
+b[(b > 4) | (b <= 2)]
+```
+
+```{python}
+b[(b % 2 == 0) & ((b > 4) | (b <= 2))]
+# NB: b % 2 retourne le reste de la division par 2
+```
+
+
+
+# Le package `pandas` {.section-slide}
+
+
+## Présentation
+
+![](img/pandas-logo.svg)
+
+- package de référence pour l'analyse de données
+- construit "par dessus" NumPy et reprend sa logique
+- dédié à la manipulation des tableaux (dimension 2)
+
+. . .
+
+👉 [Site officiel](https://pandas.pydata.org/){.external target="_blank"}
+
+## Importer pandas
+
+En général, on importe à la fois NumPy et pandas :
+
+```{python}
+import numpy as np
+import pandas as pd
+```
+
+## Les concepts-clés de pandas
+
+pandas introduit 2 types de données :
+
+- `Series` : objet de dimension 1
+- `DataFrame` : objet de dimension 2
+
+## Le type `Series`
+
+C'est un objet de dimension 1. On peut le voir comme une colonne d'un tableau.
+
+- à la création, une `Series` possède un `name` qui désigne tout le contenu
+- dans une `Series`, chaque valeur est associée à un `index`
+
+. . .
+
+```{python}
+pop = pd.Series([68.4, 84.5, 58.9], name="population")
+pop
+```
+
+. . .
+
+```{python}
+pop.name
+```
+
+---
+
+**Création à partir d'une liste de valeurs et des index**
+
+```{python}
+pd.Series(
+    [68.4, 84.5, 58.9], 
+    index=["France", "Germany", "Italy"],
+    name="population"
+)
+```
+
+. . .
+
+**Création à partir d'un dictionnaire**
+
+```{python}
+pd.Series({"France": 68.4, "Germany": 84.5, "Italy": 58.9}, name="population")
+```
+
+
+
+## Le type `DataFrame` {.tiny-slide}
+
+C'est un objet de dimension 2. On peut le voir comme un tableau qui comporte plusieurs colonnes.
+
+- Chaque colonne possède un `index`
+- Chaque ligne possède un `index`
+
+. . .
+
+```{python}
+ 
+df = pd.DataFrame(
+    {
+        "population": [68.4, 84.5, 58.9],
+        "gdp": [2920, 4300, 2190],  # billions of euros
+    },
+    index=["France", "Germany", "Italy"],
+)
+df
+```
+
+---
+
+## {.tiny-slide}
+
+Un `DataFrame` peut être vu comme un `Dictionnaire` de `Series` :
+
+
+. . .
+
+```{python}
+#| output-location: column
+#| class: code-30-70
+col_1 = pd.Series({"a": 1, "b": 4, "c": 7, "d": 10})
+col_2 = pd.Series({"a": 2, "b": 5, "c": 8})
+col_3 = pd.Series({"a": 3, "b": 6, "c": 9, "d": 12})
+
+df = pd.DataFrame({"Apple": col_1, "Banana": col_2, "Orange": col_3})
+df
+```
+
+
+::::{.columns}
+:::{.column width=50%}
+![](img/pandas-dataframe-dict-of-series.png)
+:::
+::::
+
+
+# Explorer un `DataFrame` {.section-slide}
+
+## Charger un `DataFrame` depuis un fichier
+
+pandas peut importer et exporter des donnes depuis et vers la plupart des formats courants.
+
+. . .
+
+👉 [Documentation officielle](https://pandas.pydata.org/docs/user_guide/io.html){.external target="_blank"}
+
+. . .
+
+Souvent, on utilisera le format [**csv**](https://fr.wikipedia.org/wiki/Comma-separated_values) (ou le format Excel).
+
+## Charger un `DataFrame` depuis un csv {.tiny-slide}
+
+Pour l'exemple, basons-nous sur ce [fichier `.csv`](https://github.com/thomaslvz/intro-python-student/blob/main/data/countries.csv?plain=1#repos-sticky-header){.external target="_blank"}. On le télécharge et le range dans le dossier du Notebook, puis on l'importe avec `pandas` :
+
+. . .
+
+
+```{python}
+pd.read_csv("countries.csv")
+```
+
+<!-- 
+Pour l'exemple, utilisons les données publiques de l'Etat sur le [recensement de la population](https://www.insee.fr/fr/statistiques/8290591){.external target="_blank"}.
+
+. . .
+
+👉 [Visualisons le fichier CSV](https://github.com/thomaslvz/intro-python-student/blob/main/data/donnees_departements.csv?plain=1#repos-sticky-header){.external target="_blank"}
+
+. . .
+
+👉 Avec pandas :
+
+
+ -->
+
+
+## Les reflexes pour explorer rapidement un `DataFrame` {.small-slide}
+
+On stocke le `DatafFrame` dans une variable.
+
+. . .
+
+```{python}
+df = pd.read_csv("countries.csv", delimiter=",", decimal=".")
+```
+
+. . .
+
+☝️ il est conseillé de préciser les arguments:
+
+- `delimiter` : le séparateur de colonnes (en général `,` ou `;`)
+- `decimal` : le séparateur de décimales (en général `.` ou `,`)
+
+. . .
+
+sinon pandas tente de les déduire tout seul.
+
+---
+
+Combien de lignes et de colonnes ?
+
+. . .
+
+```{python}
+df.shape
+```
+
+. . .
+
+A quoi ressemblent les premières lignes ?
+
+. . .
+
+```{python}
+df.head(3)  # first 3 rows
+```
+
+---
+
+Quelles sont les colonnes ?
+
+. . .
+
+```{python}
+df.columns
+```
+
+---
+
+
+Un aperçu global ?
+
+. . .
+
+```{python}
+df.info()
+```
+
+---
+
+
+Des statistiques rapides ?
+
+. . .
+
+```{python}
+df.describe()  # will only consider numeric columns
+```
+
+. . .
+
+:::{.small}
+
+Exemple d'interprétation ici : *Un quart (25%) des pays du tableau ont une surface inférieure à 201 134 km2 (=`2.011342e+05`=$2,011342\times 10^5$)*.
+
+:::
+
+
+# Sélectionner les données d'un `DataFrame` {.section-slide}
+
+## Les `index` dans pandas {.small-slide}
+
+- les **index de colonnes** sont donnés par `df.columns` et correspondent aux  noms de colonnes ;
+- les **index de lignes** sont donnés par `df.index`. Par défaut, pandas numérote les lignes à partir de 0 (comme NumPy).
+
+. . .
+
+On peut aussi définir des index de lignes personnalisés :
+
+```{python}
+df = df.set_index("country")
+df.head()
+```
+
+## Sélectionner *une* colonne {.small-slide}
+
+```{python}
+df["population"]
+```
+
+. . .
+
+⚠️ Cela retourne une `Series` (objet en 1 dimension).
+
+## Sélectionner *plusieurs* colonnes {.small-slide}
+
+```{python}
+df[["population", "region", "currency"]]
+```
+
+. . .
+
+⚠️ Cela retournne un `DataFrame` (objet en 2 dimensions).
+
+## Sélectionner une ou plusieurs lignes {.small-slide}
+
+On utilise `.loc[<slicer de ligne>]` :
+
+. . .
+
+::::{.columns}
+::: {.column width="48%"}
+
+```{python}
+df.loc["France"]
+```
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+
+```{python}
+df.loc["France":"Gabon"]
+```
+
+:::
+::::
+
+. . .
+
+⚠️ Avec un `DataFrame`, le dernier élément du slicer est **inclus**.
+
+## Sélectionner des lignes et des colonnes {.small-slide}
+
+On utilise `.loc[<slicer de lignes>, <liste de colonnes>]` :
+
+<br>
+
+. . .
+
+
+```{python}
+df.loc["France":"Germany", ["population", "currency"]]
+```
+
+## Filtrer selon des conditions {.tiny-slide}
+
+Comme avec Numpy, on peut utiliser un **masque booléen** pour filtrer les lignes, et on le passe entre crochets `[]` : 
+```{python}
+mask = df["population"] > 1000000000  # 1 billion
+
+df[mask]
+```
+
+. . .
+
+On peut aussi le passer en tant que `slicer de lignes` dans `.loc` :
+
+```{python}
+df.loc[mask, ["population", "currency"]]
+```
+
+. . .
+
+Souvent, on écrit directement le test dans `.loc` :
+
+```{python}
+#| output: false
+df.loc[df["population"] > 1000000000, ["population", "currency"]]
+```
+
+
+# Modifier les données d'un `DataFrame` {.section-slide}
+
+## Créer une colonne {.small-slide}
+
+
+```{python}
+big_countries = df.loc[df["population"] > 1000000000, ["population", "currency"]]
+big_countries
+```
+
+. . .
+
+Pour ajouter une colonne, on la déclare et on lui affecte une valeur :
+
+. . .
+
+```{python}
+big_countries["GDP (billion $)"] = [18748, 3909.097]  # on précise chacune des valeurs dans la colonne
+big_countries["visited?"] = False  # on affecte partout la même valeur dans la colonne
+big_countries.loc["China", "National day"] = "October 1st"  # on ne crée qu'une cellule précise
+big_countries
+```
+
+## Modifier certaines valeurs {.small-side}
+
+Il suffit de sélectionner les données et de leur affecter leur nouvelle valeur.
+
+```{python}
+big_countries.loc["China", "visited?"] = True
+big_countries
+```
+
+
+
+# A vous de jouer
+
+Faire les exercices du `TD5`

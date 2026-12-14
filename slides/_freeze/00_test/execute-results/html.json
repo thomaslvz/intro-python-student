@@ -1,0 +1,12 @@
+{
+  "hash": "acbef6befb72325e9a6223d24b868c93",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Séance 1 — Prise en main\"\nsubtitle: \"Introduction à Python · L3 Économie-Gestion\"\nauthor: \"\"\ndate: \"\"\n---\n\n# Un titre\n\n## Titre h2\n\nDu texte\n\n. . . \n\nEncore du texte.\n\n---\n\nDu code sans output.\n\n::: {#78976199 .cell execution_count=1}\n``` {.python .cell-code}\nprix = 12.5\nquantite = 3\nprix * quantite\n```\n:::\n\n\n---\n\nDu code avec output.\n\n::: {#176a4dd4 .cell execution_count=2}\n``` {.python .cell-code}\nprint('hello')\n```\n\n::: {.cell-output .cell-output-stdout}\n```\nhello\n```\n:::\n:::\n\n\n::: {#5f0de398 .cell execution_count=3}\n``` {.python .cell-code}\nimport numpy as np\nnp.array([0,3])\n```\n\n::: {.cell-output .cell-output-display execution_count=3}\n```\narray([0, 3])\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "00_test_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

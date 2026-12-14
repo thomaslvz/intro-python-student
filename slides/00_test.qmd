@@ -1,0 +1,42 @@
+---
+title: "Séance 1 — Prise en main"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+date: ""
+---
+
+# Un titre
+
+## Titre h2
+
+Du texte
+
+. . . 
+
+Encore du texte.
+
+---
+
+Du code sans output.
+
+```{python}
+#| output: false
+prix = 12.5
+quantite = 3
+prix * quantite
+```
+
+---
+
+Du code avec output.
+
+
+```{python}
+print('hello')
+```
+
+
+```{python}
+import numpy as np
+np.array([0,3])
+```

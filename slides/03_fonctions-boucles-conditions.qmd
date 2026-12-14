@@ -1,0 +1,288 @@
+---
+title: "Séance 3 — Fonctions, strutures conditionnelles, boucles"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+---
+
+## Objectifs {.small-slide}
+
+Connaissances à maîtriser : 
+
+:::{.nonincremental}
+
+- Définir et appeler une fonction avec des arguments et un `return`.
+- Ecrire un script conditionnel avec `if` / `elif` / `else`.
+- Répéter un traitement avec `for` (notion de boucle).
+- Boucler sur une liste et sur un dictionnaire.
+
+:::
+ 
+# Les fonctions en python {.section-slide}
+
+## Un exemple et du vocabulaire {.small-slide}
+
+
+```{python}
+def half(number):
+    return number*0.5
+```
+
+- La [fonction]{.highlight} s'appelle `half`
+- Elle prend un [paramètre]{.highlight} : `number`
+- Elle retourne un `float`
+
+. . .
+
+```{python}
+result = half(10)
+result
+```
+
+- Ici on appelle la fonction avec l'[argument]{.highlight} 10
+- On stocke le résultat dans la [variable]{.highlight} `result`
+
+## Ce qui se passe dans une fonction reste dans la fonction {.small-slide}
+
+💡 A l'intérieur de la fonction, le code est *indenté* (tabulation).
+
+. . .
+
+```{python}
+def add_tax(price):
+    total = price * 1.2
+    return total
+
+result = add_tax(100)
+result
+```
+
+. . .
+
+```{python}
+#| error: true
+print(total)
+```
+
+. . .
+
+
+👉 `total` n'existe qu'à l'intérieur de la fonction (*portée locale*).
+
+
+## Plusieurs arguments ?
+
+On peut passer plusieurs arguments à une fonction, et les rendre facultatifs.
+
+```{python}
+def add_tax(price, rate=0.2):
+    return price * (1 + rate)
+```
+
+. . .
+
+```{python}
+add_tax(100, rate=0.05) # tax rate is 5/100
+```
+
+. . .
+
+```{python}
+add_tax(100)  # tax rate not provided, default value is used
+```
+
+## Plusieurs résultats ?
+
+Si on veut renvoyer plusieurs valeurs, on peut renvoyer une liste.
+
+. . .
+
+... ou un dictionnaire
+
+. . .
+
+... ou simplement deux valeurs, séparées par une virgule.
+
+. . .
+
+```{python}
+def format_name(name):
+    return name.upper(), name.lower()
+
+format_name("jOhn LEnNon")
+```
+
+---
+
+💡 En réalité `return a, b` renvoie un **tuple** `(a, b)`. Le tuble est un type de données qui ressemble aux listes.
+
+. . .
+
+On peut récupérer chacun des éléments du tuple en utilisant l'*[unpacking](https://www.w3schools.com/python/python_tuples_unpack.asp){.external target="_blank"}* :
+
+```{python}
+upper_name, lower_name = format_name("jOhn LEnNon")
+print(upper_name)
+print(lower_name)
+```
+
+# Structures conditionnelles {.section-slide}
+
+## Tout est dit en un exemple
+
+```{python}
+inflation = 3.2
+if inflation > 2:
+    print("au-dessus de la cible")
+elif inflation > 0:
+    print("en dessous de la cible")
+else:
+    print("déflation")
+```
+
+. . .
+
+- Comme pour les fonctions, les `:` et l'**indentation** délimitent le bloc.
+- `elif` et `else` sont optionnels.
+- La condition est un booléen : `x > 2`, `name == "France"`, `x in liste`, ...
+
+# Boucles `for` {.section-slide}
+
+
+## Parcourir une liste
+
+```{python}
+countries = ["France", "Allemagne", "Italie"]
+for c in countries:
+    print(c.upper())
+```
+
+À chaque *itération*, le curseur `c` prend la valeur suivante de la liste.
+
+. . .
+
+On peut aussi boucler en récupérant à la fois la valeur et l'index :
+
+```{python}
+countries = ["France", "Allemagne", "Italie"]
+for index, c in enumerate(countries):
+    print(index, " - ", c.upper())
+```
+
+## Parcourir des valeurs numériques
+
+On utilise la clause `range(start, stop, step)`. Comme pour les listes, `stop` n'est pas inclus, et `step` est optionnel.
+
+```{python}
+for year in range(2020, 2023):  # 2023 not included
+    print(year)
+```
+
+. . .
+
+```{python}
+for n in range(1, 5, 2):
+    print(n)
+```
+
+---
+
+Très souvent, on utilise `range(n)` pour répéter un traitement `n` fois :
+
+```{python}
+for n in range(5):
+    print('Hello !')
+```
+
+## Parcourir un dictionnaire
+
+Rappel : Un dictionnaire contient des paires **clé–valeur**. 
+```{python}
+scores = {"Alice": 15, "Bob": 12, "Charlie": 18}
+```
+
+. . .
+
+Avec une boucle `for`, on peut parcourir ses clés, ses valeurs ou les deux simultanément.
+
+```{python}
+#| output-location: column
+
+for name in scores.keys():
+    print(name)
+
+for score in scores.values():
+    print(score)
+
+for name, score in scores.items():
+    print(f"{name}: {score}")
+```
+
+
+
+## Utiliser une boucle pour construire une liste
+
+```{python}
+capital = 1000
+history = []
+for year in range(5):
+    capital = capital * 1.03
+    history.append(round(capital, 2))
+history
+```
+
+---
+
+🤯 Version compacte (*list comprehension*), cf. exercice 4 :
+
+[💡 Contenu non exigible à l'examen, utile pour aller plus loin]{.warning}
+
+```{python}
+history = [round(1000 * (1.03) ** year, 2) for year in range(5)]
+history
+```
+
+# Boucles `while`   {.section-slide}
+
+[💡 Contenu non exigible à l'examen, utile pour aller plus loin]{.warning}
+
+
+## Un exemple
+```{python}
+capital, year = 1000, 0
+while capital < 2000:
+    capital = capital * 1.05
+    year += 1
+print(f"Capital doublé après {year} ans")
+```
+
+<br>
+👉 `while` répète le contenu de la boucle **tant que** la condition est vraie. Utile quand on ne connaît pas le nombre de tours à l'avance. Attention aux boucles infinies : la condition doit finir par devenir fausse.
+
+# A vous de jouer
+
+Depuis Moodle, accédez au site du cours, et suivez les instructions du `TD3`.
+
+## Bonnes pratiques
+
+- Noms explicites (en anglais) : `unemployment_rate`, pas `u` ni `number` ou `liste`.
+- Testez sur un petit exemple dont vous connaissez la réponse.
+- Ajoutez des cellules dans vos notebook pour faire des tests, puis supprimez les quand vous avez compris.
+
+
+## Rappel des raccourcis indispensables dans un notebook {.small-slide}
+
+
+:::{.no-padding}
+| Action | Raccourci |
+|---|---|
+| Naviguer d'une cellule à l'autre | Flèches `↑` et `↓` |
+| Exécuter la cellule et passer à la suivante | `Shift + Entrée` |
+| Passer la cellule en Markdown / en code | `M` / `Y`  |
+| Ajouter une cellule au-dessus (*above*) / en dessous (*below*) | `A` / `B` |
+| Supprimer une cellule | `D`, `D`  |
+:::
+**Important :** pour réaliser ces actions, il faut d'abord appuyer sur la touche `Échap` pour sortir de l'édition de la cellule.
+
+
+Pour voir tous les raccourcis clavier : `Help > Show keyboard shortcuts...`
+

@@ -1,0 +1,251 @@
+// see https://quarto.org/docs/presentations/revealjs/themes.html#sass-variables
+// dtslides theme : https://data-wise.github.io/dtslides/getting-started.html#customizing
+
+/*-- scss:defaults --*/
+
+// --- Override fonts ---
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400&display=swap"
+);
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+$font-family-sans-serif: "Roboto", sans-serif;
+$heading-font-family: "Space Grotesk", sans-serif;
+$font-family-heading: "Space Grotesk", sans-serif;
+$font-family-monospace: monospace;
+
+
+// ============================================================
+// Typography — lighter weights
+// ============================================================
+
+.reveal {
+    font-weight: 300;
+}
+
+
+/* Body */
+.reveal p,
+.reveal li,
+.reveal table,
+.reveal blockquote {
+    font-weight: 300;
+    font-family: $font-family-sans-serif;
+}
+
+/* Headings */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+    font-weight: 300;
+    font-family: $heading-font-family;
+
+}
+
+/* Strong / bold: retain some hierarchy, but don't go all the way to 700 */
+.reveal strong,
+.reveal b {
+    font-weight: 400;
+}
+
+/* Tables */
+.reveal table th {
+    font-weight: 400;
+}
+
+/* dtslides emphasis */
+.alert,
+.warning,
+.fg,
+.callout-example::before,
+.callout-question::before,
+.callout-insight::before {
+    font-weight: 400;
+}
+
+/* Title slide */
+#title-slide .title,
+#title-slide .subtitle {
+    font-weight: 300;
+}
+
+
+
+// ============================================================
+// Code style
+// ============================================================
+
+// cell : same margin as p
+
+.reveal div.cell{
+    margin-top: var(--r-block-margin);
+    margin-bottom: var(--r-block-margin);
+}
+
+// code input
+.reveal div.sourceCode {
+    border-radius: 0 !important;
+    border: 1px solid #e0e0e0 !important;
+}
+
+.reveal div.sourceCode pre{
+    border-radius: 2px;
+    //     padding: 4px 0;
+    margin: 0 0 !important;
+    box-sizing: border-box;
+}
+
+// code inputs : fix bug for .small .smaller etc
+
+.reveal .small code {
+  font-size:.64em !important
+}
+.reveal .smaller code {
+  font-size:.51em !important
+}
+.reveal .smallest code {
+  font-size:.41em !important
+}
+
+    
+// /* code outputs */
+    
+.reveal div.cell-output{
+    margin-top: 0 !important;
+}
+
+.reveal div.cell-output pre {
+    border-top: none !important;
+    border-left: none !important;
+}
+
+.reveal div.cell-output code {
+    background-color:#ffffff; 
+    padding: 0rem;
+    padding-left: 0.5rem;
+    color: gray;
+}
+
+// code within links (avoid breaking underline)
+
+.reveal a > code {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+// ============================================================
+/* Pandas DataFrames: Jupyter-like appearance */
+// ============================================================
+/* Mimic classic Jupyter Notebook DataFrame output */
+.reveal table.dataframe {
+    display: table !important;
+    width: auto !important;
+    margin: 1em 0 !important;
+    border: none !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 0.65em !important;
+    line-height: normal !important;
+    color: var(--r-main-color) !important;
+}
+
+/* Cells */
+.reveal table.dataframe th,
+.reveal table.dataframe td {
+    border: none !important;
+    padding: 0.35em 0.6em !important;
+    text-align: right !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    max-width: none !important;
+}
+
+/* Column headers */
+.reveal table.dataframe thead {
+    border-bottom: 1px solid currentColor !important;
+    vertical-align: bottom !important;
+}
+
+.reveal table.dataframe thead th {
+    font-weight: bold !important;
+    background: transparent !important;
+    text-transform: none;
+}
+
+/* Row index */
+.reveal table.dataframe tbody th {
+    font-weight: bold !important;
+    background: transparent !important;
+    text-transform: none;
+}
+
+/* Alternating row backgrounds */
+.reveal table.dataframe tbody tr:nth-child(odd) {
+    background-color: rgba(127, 127, 127, 0.08) !important;
+}
+
+.reveal table.dataframe tbody tr:nth-child(even) {
+    background-color: transparent !important;
+}
+
+/* Subtle hover effect */
+.reveal table.dataframe tbody tr:hover {
+    background-color: rgba(66, 165, 245, 0.15) !important;
+}
+
+/* Remove unwanted paragraph spacing around outputs */
+.reveal .cell-output-display {
+    margin-top: 0.5em !important;
+    margin-bottom: 0.5em !important;
+}
+// ============================================================
+// Lists
+// ============================================================
+
+.reveal .slide ul li, .reveal .slide ol li{
+    margin-top: 0.1rem !important;
+    margin-bottom: 0.1rem !important
+}
+
+/* First list item immediately following a paragraph */
+.reveal p + ul > li:first-child,
+.reveal p + ol > li:first-child {
+  margin-top: 0;
+}
+
+/* Remove the bottom margin of the paragraph preceding a list */
+.reveal p:has(+ ul),
+.reveal p:has(+ ol) {
+  margin-bottom: 0;
+}
+
+/* Indent list items a little more */
+.reveal ul,
+.reveal ol {
+  padding-left: 1em !important;
+}
+
+
+// ============================================================
+// Other
+// ============================================================
+
+/* Hilights */
+.note, .highlight, .warning {
+    padding: 0rem !important;
+}
+
+
+
+
+/* Set code column to 30% and output column to 70% */
+.reveal .code-30-70 > div.column:last-child {
+    width: 30% !important;
+}
+.reveal .code-30-70 > div.column:first-child {
+    width: 70% !important;
+}

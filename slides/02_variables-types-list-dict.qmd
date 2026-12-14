@@ -1,0 +1,408 @@
+---
+title: "Séance 2 — Variables, types, structures de données"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+---
+
+## Objectifs {.small-slide}
+
+:::{.nonincremental}
+
+- Connaître les 4 types de base : `int`, `float`, `str`, `bool`.
+- Convertir d'un type à un autre.
+- Utiliser les opérateurs arithmétiques et de comparaison.
+- Transformer et formater des chaînes de caractères.
+- Manipuer des collections de données dans des listes et des dictionnaires.
+- Connaître les 4 opérations de base sur les collections :
+  - Ajouter un élément (*Create*)
+  - Lire un élément (*Read*)
+  - Modifier un élément (*Update*)
+  - Supprimer un élément (*Delete*)
+
+:::
+ 
+# Les types `int`, `float`, `str`, `bool` {.section-slide}
+
+
+## 4 types de base
+
+Quand on déclare une variable, python "comprend" de quel type il s'agit.
+
+```{python}
+quantity = 3            # int   : entier
+price = 12.5            # float : nombre à virgule
+product = "Café"        # str   : chaîne de caractères
+in_stock = True         # bool  : vrai / faux
+```
+
+L'instruction `type()` permet de vérifier le type d'une variable :
+
+```{python}
+print(type(quantity), type(price), type(product), type(in_stock))
+```
+
+## Opérateurs de calcul
+
+On peut calculer avec : `+`, `-`, `*`, `/`, `**`.
+
+
+```{python}
+number = 400
+rate = 3/100
+years = 10
+print(number * rate)
+print(number * (1 + rate)**years)   # ** : puissance
+```
+
+:::{.smallest .right}
+
+[Documentation officielle](https://docs.python.org/fr/3.14/library/operator.html#mapping-operators-to-functions){.external target="_blank"}
+:::
+
+## Opérateurs de comparaison
+
+On peut comparer avec : `==`, `!=`, `<`, `<=`, `>`, `>=`.
+
+```{python}
+number = 400
+print(number > 300)
+print(2 * number == 800)
+print(number != 400)
+```
+
+:::{.smallest .right}
+
+[Documentation officielle](https://docs.python.org/fr/3.14/library/operator.html#mapping-operators-to-functions){.external target="_blank"}
+:::
+
+<!-- Ajouter les augmentations ? -->
+
+## Conversions
+
+
+```{python}
+print(float(3))
+print(int(32.0))
+print(str(59.2), type(str(59.2)))
+print(bool(0))
+print(bool(1))
+```
+
+# Focus sur le type `str` {.section-slide}
+
+. . .
+
+👉 C'est l'objet de l'exercice 1.
+
+## Déclaration d'une string
+
+On peut utiliser les guillemets simples ou doubles.
+
+```{python}
+print('Hello world !')        # Guillemets simples
+print("J'étudie l'économie")  # Guillemets doubles, pratiques pour les apostrophes
+```
+
+. . .
+
+On peut utiliser les triples guillemets pour les chaînes de caractères sur plusieurs lignes.
+
+```{python}
+#| output-location: column
+long_string = """
+This string is on
+multiple
+lines
+"""
+print(long_string)
+```
+
+## Extraction d'une substring
+
+- Un `str` est une suite de caractères, indexée **à partir de 0**.
+- `[a:b]` permet d'extraire les caractères 
+  - à partir de la position `a`
+  - jusqu'à la position `b` **exclue** (c'est à dire juste avant)
+
+. . .
+
+⚠️ La première lettre est à la position `0`.
+
+. . .
+
+```{python}
+country = "France métropolitaine"
+print(country[2:5])  # lettres n°2 à 4
+print(country[:5])  # lettres n°0 à 4 (5 premières lettres
+print(country[5:])  # à partir de la lettre n°5 (6e lettre)
+```
+
+
+## Opérateurs sur les chaînes de caractères
+
+On dispose des opérateurs `+` et `*`, mais ce ne sont **pas** ici des opérations mathématiques.
+
+```{python}
+country = "France"
+print(country + " métropolitaine")   # concatenation
+print(country * 3)                   # repetition
+```
+
+
+## Les `f-strings` : interpolation
+
+On peut insérer une variable.
+
+. . .
+
+[Préfixe `f` avant les guillemets, expressions entre `{ }`]{.note}.
+
+. . .
+
+```{python}
+gdp = 2917.8
+pop = 68.4
+print(f"PIB : {gdp} Mds€, population : {pop} M")
+```
+
+## Les `f-strings` : formattage  {.smalls-slide}
+
+
+[💡 Contenu non exigible à l'examen, utile pour aller plus loin]{.warning}
+
+On peut formater les nombres, comme dans un tableur.
+
+
+:::: {.columns}
+
+::: {.column width="50%"}
+Exemples de formats :
+
+::: {.nonincremental .small}
+- `.2f` : 2 décimales
+- `.1%` : pourcentage ave 1 décimale
+- `,` : séparateur de milliers anglosaxon
+- `.2e` : notation scientifique
+:::
+
+:::
+
+::: {.column width="50%"}
+
+En pratique :
+
+```{python}
+total = 1234.5678
+print(f"Two decimals: {total:.2f}")
+print(f"Comma-separated: {total:,.2f}")
+print(f"As percent: {0.875:.1%}")
+print(f"Scientific:  {total:.2e}")
+```
+:::
+
+::::
+
+
+
+
+:::{.smallest .right}
+
+[En savoir plus](https://www.w3schools.com/python/python_string_formatting.asp
+){.external target="_blank"}
+:::
+
+
+# Les listes {.section-slide}
+
+## Définition
+
+. . .
+
+Une liste est une collection d'éléments **ordonnés** et **modifiables**. 
+
+On la déclare entre **crochets** (🇺🇸 *square brackets*) `[]`.
+
+```{python}
+x = [10, 'foo', False]
+type(x)
+```
+
+. . .
+
+On obtient le nombre d'éléments avec `len()` :
+
+```{python}
+len(x)
+```
+
+## Accéder à un élément
+
+Chaque élément de la liste est numéroté par son **indice** (ou **index**).
+
+[⚠️ Les indices commencent à 0 !]{.warning} :
+
+```{python}
+x = ["John", "Paul", "Georges"]
+print(x[0])
+print(x[2])
+```
+
+## Ajouter un élément
+
+On utilise la méthode `.append()` :
+
+```{python}
+x = ["John", "Paul", "Georges"]
+x.append("Ringo")
+x
+```
+
+## Supprimer un élément
+
+On utilise la méthode `.remove()` ou `del` :
+
+```{python}
+print(x)
+x.remove("Ringo")  # Remove a specific value
+print(x)
+
+del x[1]  # Remove a specific index
+print(x)
+```
+
+## Mettre à jour un élément
+
+On modifie directement l'élément en lui réaffectant la nouvelle valeur.
+
+```{python}
+x= [1, 145, 3, 4, 5]
+x[1] = 2
+x
+```
+
+## Extraire une sous-liste (**slicing**)
+
+On utilise un **slicer** de type `[début:fin]` avec les indices de la liste. 
+
+. . .
+
+⚠️ **Attention** : cela renvoie les termes de l'indice `début` à l'indice **`fin-1`**.
+
+. . .
+
+⚠️ ...et on n'oublie pas que le premier élément de la liste a pour indice 0 !
+
+. . .
+
+```{python}
+x = ["a", "b", "c", "d", "e", "f", "g"]
+x[3:6]
+```
+
+## Slicing avancé {.tiny-slide}
+
+La syntaxe générale d'un slicer est `[début:fin:pas]`, et les nombres peuvent être négatifs.
+
+```{python}
+x = ["a", "b", "c", "d", "e", "f", "g"]
+
+print(x[:6])  # tous les éléments jusqu'au 5e (=6-1)
+print(x[3:])  # tous les éléments à partir du 4e (=d'indice 3)
+print(x[1:6:2])  # de l'indice 1 jusqu'à l'indice 5, par pas de 2
+print(x[-1])  # le dernier élément
+print(x[-3:])  # les 3 derniers éléments
+print(x[::-1])  # tous les éléments, en sens inverse
+```
+
+- si on omet `début`, on commence au début de la liste
+- si on omet `fin`, on va jusqu'au bout
+- on peut utiliser des nombres négatifs pour partir depuis la fin vers le début
+
+# Les dictionnaires {.section-slide}
+
+## Définition
+
+Dans un dictionnaire, chaque **valeur** est associée à une **clé**. C'est une collection **non ordonnée** d'éléments.
+
+On le note entre *accolades* (🇺🇸 *curly braces*) `{}`, avec des paires `clé: valeur` séparées par des virgules.
+
+```{python}
+d = {'name': 'Harry', 'age': 33}
+type(d)
+```
+
+## Accéder à un élément
+
+Dans une liste, on utilise les **indices** pour accéder aux éléments.
+
+Dans un dictionnaire, on utilise les **clés**.
+
+Chaque clé doit donc être **unique**.
+
+```{python}
+d = {'name': 'Harry', 'age': 33}
+d['age']
+```
+
+## Ajouter un élément
+
+Pour ajouter un élément, on l'affecte directement à sa clé.
+
+```{python}
+d = {'name': 'Harry', 'age': 33}
+d['size'] = 1.75
+d
+```
+
+## Supprimer un élément
+
+La fonction `del` supprime une clé et sa valeur associée.
+
+```{python}
+d = {'name': 'Harry', 'age': 33, 'size': 1.75}
+del(d['size'])
+d
+```
+
+. . .
+
+La méthode `pop` supprime une clé et renvoie sa valeur.
+
+```{python}
+d = {'name': 'Harry', 'age': 33, 'size': 1.75}
+val = d.pop('size')
+print(d)
+print(val)
+```
+
+## Mettre à jour un élément
+
+On peut mettre à jour un élément en lui affectant une nouvelle valeur.
+
+```{python}
+d = {'name': 'Harry', 'age': 33, 'size': 1.75}
+d['age'] = 34
+d
+```
+
+# A vous de jouer
+
+Depuis Moodle, accédez au site du cours, et suivez les instructions du `TD2`.
+
+## Rappel des raccourcis indispensables dans un notebook {.small-slide}
+
+
+:::{.no-padding}
+| Action | Raccourci |
+|---|---|
+| Naviguer d'une cellule à l'autre | Flèches `↑` et `↓` |
+| Exécuter la cellule et passer à la suivante | `Shift + Entrée` |
+| Passer la cellule en Markdown / en code | `M` / `Y`  |
+| Ajouter une cellule au-dessus (*above*) / en dessous (*below*) | `A` / `B` |
+| Supprimer une cellule | `D`, `D`  |
+:::
+**Important :** pour réaliser ces actions, il faut d'abord appuyer sur la touche `Échap` pour sortir de l'édition de la cellule.
+
+
+Pour voir tous les raccourcis clavier : `Help > Show keyboard shortcuts...`
+

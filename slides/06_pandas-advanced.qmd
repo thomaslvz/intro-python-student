@@ -1,0 +1,851 @@
+---
+title: "Séance 6 — Fonctionnalités avancées de pandas"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+---
+
+
+## Objectifs{.nonincremental}
+
+- Nettoyer et transformer les données d'un `DataFrame`
+- Trier et réorganiser les données
+- Regrouper des données et calculer des indicateurs
+- Combiner plusieurs `DataFrame`
+- Produire des graphiques simples
+- Comprendre comment parcourir les lignes d'un `DataFrame`
+
+
+## Introduction : le flux de travail en analyse de donnée
+
+Récupérer la donnée (*Data sourcing*)
+
+. . .
+
+⬇️
+
+Nettoyer et préparer la donnée (*Data cleaning*)
+
+. . .
+
+⬇️
+
+Transformer et analyse la donnée (*Data processing*)
+
+. . .
+
+⬇️
+
+Stocker la donnée (*Data storage*)
+
+. . .
+
+⬇️
+
+Visualiser la donnée (*Data visualization*)
+
+
+# Nettoyer les données {.section-slide}
+
+## Un tableau avec quelques problèmes {.tiny-slide}
+
+```{python}
+#| echo: false
+#| output: false
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+sales = pd.DataFrame(
+    {
+        "product": ["Apple  ", "  Banana", "APPLE", "Orange  ", "Banana", "Orange"],
+        "category": ["Fruit", "Fruit", "Fruit", "Fruit", "Fruit", "Fruit"],
+        "quantity": ["3", "5", "2", "4", "5", "2"],
+        "price": [1.5, 2.0, 1.5, np.nan, 2.0, 3.0],
+        "date": [
+            "2025-01-10",
+            "2025-01-11",
+            "2025-01-10",
+            "2025-01-12",
+            "2025-01-11",
+            "2025-01-13",
+        ],
+    }
+)
+```
+
+::::{.columns}
+::: {.column width="50%"}
+
+```{python}
+#| echo: true
+#| output: false 
+
+sales
+```
+
+```{python}
+#| echo: false
+#| output: true
+
+# snippet pour permettre l'affichage des espaces en trop dans la colonne product (sinon c'est stripped automatiquement dans le html)
+
+from IPython.display import HTML, display
+
+# Create a copy for display
+sales_display = sales.copy()
+
+# Protect spaces with a temporary marker
+sales_display["product"] = sales_display["product"].str.replace(
+    " ", "__SPACE__", regex=False
+)
+
+# Generate the native pandas HTML table
+html = sales_display.to_html(index=True, border=0)
+
+# Restore spaces as non-breaking HTML spaces
+html = html.replace("__SPACE__", "&#160;")
+
+display(HTML(html))
+```
+
+
+:::
+::: {.column width="50%"}
+```{python}
+
+sales.info()
+```
+:::
+::::
+
+👉 Quelles sont les 5 anomalies qu'on peut repérer dans ce `DataFrame` ?
+
+
+- une valeur manquante dans la colonne `price` ;
+- des `types` de données non adéquats (ex. `str` au lieu de `int`) ;
+- des espaces superflus dans certaines chaînes de caractères ; 
+- des différences de casse dans les noms ;
+- des lignes potentiellement dupliquées.
+
+## Convertir les types {.tiny-slide}
+
+::::{.columns}
+:::{.column width="40%"}
+
+Lorsqu'on importe des données, les types ne sont pas toujours ceux que l'on souhaite.
+
+```{python}
+sales["quantity"].dtype
+```
+
+:::
+
+:::{.column width="10%"}
+
+:::
+
+:::{.column width="50%"}
+```{python}
+#| echo: false
+#| output: true
+
+# snippet pour permettre l'affichage des espaces en trop dans la colonne product (sinon c'est stripped automatiquement dans le html)
+
+from IPython.display import HTML, display
+
+# Create a copy for display
+sales_display = sales.copy()
+
+# Protect spaces with a temporary marker
+sales_display["product"] = sales_display["product"].str.replace(
+    " ", "__SPACE__", regex=False
+)
+
+# Generate the native pandas HTML table
+html = sales_display.to_html(index=True, border=0)
+
+# Restore spaces as non-breaking HTML spaces
+html = html.replace("__SPACE__", "&#160;")
+
+display(HTML(html))
+```
+:::
+::::
+
+On peut convertir une colonne avec [`.astype()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html){.external target="_blank"} :
+
+. . .
+
+```{python}
+sales["quantity"] = sales["quantity"].astype(int)
+
+sales["quantity"].dtype
+```
+
+
+## Cas particuliers des dates {.tiny-slide}
+
+pandas dispose d'un type particulier pour les dates et les heures, qui permet des manipulations rapides (extraction du mois, du jour, calcul de durée, etc.).
+
+. . .
+
+Mais à l'import, les données de dates sont souvent représentées comme des chaînes de caractères.
+
+```{python}
+sales["date"].dtype
+```
+
+. . .
+
+On utilise [`pd.to_datetime()`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html#pandas.to_datetime){.external target="_blank"} pour la convertir :
+
+```{python}
+sales["date"] = pd.to_datetime(sales["date"])
+
+sales["date"].dtype.name
+```
+
+. . .
+
+Une fois la colonne convertie, on peut accéder à certaines informations avec `.dt` :
+
+```{python}
+sales["date"].dt.year
+```
+
+## Nettoyer les chaînes de caractères (1/2) {.tiny-slide}
+
+Pour appliquer des méthodes de chaînes de caractères à toute une colonne, on utilise `.str`.
+
+On peut enlever les espaces avant et après avec 
+
+```{python}
+sales["product"].str.strip()  # Remove leading and trailing spaces
+```
+
+. . .
+
+On peut chainer derrière `.str` les méthodes déjà vues sur les chaînes de caractères Python : `.upper()`, `.lower()`, `.capitalize()`...
+
+```{python}
+sales["product"].str.lower()
+```
+
+## Nettoyer les chaînes de caractères (2/2) {.tiny-slide}
+
+Ici, on peut combiner les deux opérations sur la colonne `product` : 
+
+- enlever les espaces en trop avec `.strip()`
+- formater les mots avec une majuscule au début avec `.capitalize()`
+
+. . .
+
+```{python}
+sales["product"] = sales["product"].str.strip()
+sales["product"] = sales["product"].str.capitalize()
+sales
+```
+
+. . .
+
+🤯 Et remarquons que comme ces modifications renvoient toujours une `Series`, on peut les chaîner. On aurait ainsi pu écrire la modification en une seule ligne :
+
+```{python}
+sales["product"] = sales["product"].str.strip().str.capitalize()
+```
+
+## Supprimer les doublons (1/2) {.tiny-slide}
+
+
+::::{.columns}
+:::{.column width="40%"}
+
+Lorsqu'on importe des grands tableaux, ou qu'on agrège des données diverses, il peut y avoir des doublons (lignes identiques). 
+
+```{python}
+#| output: false
+
+sales  
+```
+
+:::
+
+:::{.column width="10%"}
+
+:::
+
+:::{.column width="50%"}
+```{python}
+#| echo: false
+sales
+```
+:::
+::::
+
+<br>
+
+. . .
+
+::::{.columns}
+:::{.column width="40%"}
+
+La méthode [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html){.external target="_blank"} permet de supprimer les lignes dupliquées.
+
+```{python}
+#| output: false
+
+sales.drop_duplicates()
+```
+
+:::
+
+:::{.column width="10%"}
+
+:::
+
+:::{.column width="50%"}
+```{python}
+#| echo: false
+
+sales.drop_duplicates()
+```
+:::
+::::
+
+<!-- 
+Par défaut, pandas compare toutes les colonnes.
+
+On peut aussi ne considérer que certaines colonnes avec `subset` :
+
+```{python}
+sales.drop_duplicates(subset=["product", "date"])
+``` 
+-->
+
+## Supprimer les doublons (2/2) {.tiny-slide}
+
+
+Pour conserver le résultat, il faut réaffecter le DataFrame :
+
+```{python}
+sales = sales.drop_duplicates()
+sales
+```
+
+
+## Gérer les valeurs manquantes `NaN` (1/2) {.tiny-slide}
+
+pandas représente généralement les valeurs "vides" par `NaN` (*Not a Number*).
+
+. . .
+
+On peut tester s'il y a des valeurs est manquantes avec `isna()` :
+
+```{python}
+sales.isna()
+```
+
+. . .
+
+Pour connaître le nombre de valeurs manquantes dans chaque colonne :
+
+```{python}
+sales.isna().sum()
+```
+
+## Gérer les valeurs manquantes `NaN` (2/2) {.tiny-slide}
+
+::::{.columns}
+:::{.column width="50%"}
+La méthode `dropna()` **supprime** les lignes contenant au moins une valeur manquante. On précise la/les colonne(s) à considérer avec le paramètre `subset`.
+
+```{python}
+sales.dropna(subset=["price"])
+```
+:::
+:::{.column width="50%"}
+La méthode `fillna()` permet de **remplacer** les valeurs manquantes par une valeur donnée.
+
+```{python}
+sales["price"].fillna(0)
+```
+:::
+::::
+
+. . .
+
+⚠️ Ces méthodes ne modifient pas le DataFrame d'origine : il faut réaffecter le DataFrame ou la colonne pour que les`NaN` soient remplacés.
+
+
+
+# Trier les données {.section-slide}
+
+## Trier selon les valeurs d'une colonne {.tiny-slide}
+
+On utilise la méthode [`.sort_values()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html){.external target="_blank"}.
+
+```{python}
+sales.sort_values("price")
+```
+
+. . .
+
+👉 Pour obtenir un tri décroissant :
+
+```{python}
+#| output: false
+sales.sort_values("price", ascending=False)
+```
+
+. . .
+
+👉 Pour trier selon plusieurs colonnes :
+
+```{python}
+#| output: false
+sales.sort_values(["product", "price"])
+```
+
+## Trier selon l'index des lignes
+
+On utilise la méthode [`.sort_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_index.html#pandas.DataFrame.sort_index){.external target="_blank"}.
+
+```{python}
+sales.sort_index(ascending=False)
+```
+
+
+# Regrouper et agréger les données {.section-slide}
+
+## Un exemple
+
+On dispose d'un tableau `sales` contenant des ventes :
+
+```{python}
+#| echo: false
+sales = pd.DataFrame({
+    "store": ["Lyon", "Paris", "Lyon", "Paris", "Lyon", "Paris"],
+    "category": ["Fruit", "Fruit", "Vegetable", "Vegetable", "Fruit", "Fruit"],
+    "product": ["Apple", "Banana", "Carrot", "Potato", "Banana", "Apple"],
+    "quantity": [10, 15, 8, 12, 5, 7],
+    "revenue": [15, 30, 16, 18, 10, 10.5]
+})
+
+sales
+```
+
+👉 Comment calculer le chiffre d'affaires total de chaque magasin ?
+
+. . .
+
+On pourrait filtrer les lignes correspondant à chaque magasin et calculer leur somme.
+
+Mais pandas propose une méthode plus directe : `groupby()`.
+
+## Le principe de `groupby()` {.tiny-slide}
+
+- `groupby()` réalise un partitionnement du DataFrame en plusieurs sous-groupes.
+- on peut ensuite appliquer une fonction à chaque sous-groupe.
+
+. . .
+
+::: {.center .smaller}
+
+![[Source de l'image](https://www.w3resource.com/python-exercises/pandas/groupby/index.php){.external target="_blank"}](img/pandas-groupby-split-apply-combine.svg)
+
+:::
+
+## Utilisation de `groupby()`
+
+👉 Calculons le chiffre d'affaire par magasin.
+
+. . .
+
+Il faut faire des sous-groupes selon la colonne `store` :
+
+```{python}
+sales.groupby("store")
+```
+
+. . .
+
+Puis dans chaque sous-groupe, calculer la somme de la colonne `revenue` :
+
+```{python}
+sales.groupby("store")["revenue"].sum()
+```
+
+
+## Utilisation de `groupby()`
+
+👉 Calculons le chiffre d'affaire **et** le nombre total de produits vendus par magasin.
+
+. . .
+
+Même méthode, mais on doit faire la somme de deux colonnes (`revenue` et `quantity`) :
+
+```{python}
+sales.groupby("store")[["revenue", "quantity"]].sum()
+```
+
+. . .
+
+⚠️ Notons les doubles crochets, comme quand on sélectionne plusieurs colonnes d'un `DataFrame`.
+
+## Appliquer différentes fonctions après un `.groupby()` (1/2) {.tiny-slide}
+
+Après un `.groupby()`, on peut utiliser n'importe quelle fonction NumPy ou Pandas compatible avec une `Series` :
+
+::: {.panel-tabset}
+
+### `.mean()`
+
+```{python}
+sales.groupby("store")["revenue"].mean()
+```
+
+### `.count()`
+
+```{python}
+sales.groupby("store")["revenue"].count()
+```
+
+### `.min()` et `.max()`
+
+```{python}
+sales.groupby("store")[["revenue", "quantity"]].min()
+```
+
+### `.std()`
+
+```{python}
+sales.groupby("store")[["revenue", "quantity"]].std()
+```
+
+
+:::
+
+
+---
+
+On peut également regrouper selon plusieurs colonnes :
+
+```{python}
+sales.groupby(["store", "category"])[["revenue"]].sum()
+```
+
+
+## Appliquer différentes fonctions après un `.groupby()` (2/2) {.tiny-slide}
+
+On utilise souvent la méthode [`.agg()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html#pandas.api.typing.DataFrameGroupBy.agg){.external target="_blank"} après un `.groupby()` pour appliquer plusieurs fonctions à la fois. 
+
+. . .
+
+On passe un dictionnaire en argument :
+
+```{python}
+sales.groupby("store").agg({"revenue": ["sum", "count"], "quantity": "mean"})
+```
+
+
+
+# Visualiser les données d'un `DataFrame` {.section-slide}
+
+## Tracer un graphique depuis un DataFrame
+
+pandas permet de produire rapidement des graphiques avec [`.plot()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html#pandas.DataFrame.plot){.external target="blank"}.
+
+
+::::{.columns}
+
+:::{.column width=30%}
+```{python}
+#| echo: false
+sales = pd.DataFrame({
+    "month": ["January", "February", "March", "April"],
+    "revenue": [1200, 1500, 1100, 1800]
+})
+```
+```{python}
+sales
+```
+:::
+
+:::{.column width=70%}
+```{python}
+sales.plot()
+```
+:::
+
+
+::::
+
+
+
+## Personnaliser le graphique
+
+Le paramètre `kind` permet de choisir le type de graphique.
+
+Par exemple, un diagramme en bâtons :
+
+```{python}
+sales.plot(kind="bar")
+```
+
+---
+
+On peut préciser les colonnes à utiliser avec `x` et `y` :
+
+:::{.center .smaller}
+```{python}
+sales.plot(
+    kind="bar",
+    x="month",
+    y="revenue"
+)
+```
+:::
+
+# Boucler sur un DataFrame {.section-slide}
+
+## Parcourir les lignes{.tiny-slide}
+
+On peut parcourir les lignes d'un DataFrame avec [`.iterrows()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iterrows.html#pandas.DataFrame.iterrows){.external target="blank"}.
+
+Cette méthode renvoie, à chaque itération :
+
+- l'index de la ligne ;
+- le contenu de la ligne sous forme de `Series`.
+
+. . .
+
+::::{.columns}
+:::{.column width=30%}
+```{python}
+#| echo: false
+sales = pd.DataFrame({
+    "product": ["Apple", "Banana", "Orange"],
+    "quantity": [10, 15, 8],
+    "price": [1.5, 2.0, 3.0]
+})
+```
+
+```{python}
+sales
+```
+:::
+:::{.column width=70%}
+
+```{python}
+for index, row in sales.iterrows():
+    print(index)
+    print(row["product"]) # NB: row is a Series
+```
+
+:::
+::::
+
+## Faut-il utiliser une boucle ? {.tiny-slide}
+
+::::{.columns}
+:::{.column width=70%}
+
+🔴 En général, on évite de parcourir les lignes une par une.
+
+Pandas est conçu pour effectuer des opérations sur des colonnes entières.
+:::
+:::{.column width=30%}
+```{python}
+#| echo: false
+sales
+```
+:::
+::::
+. . .
+
+Par exemple, pour calculer le montant de chaque vente :
+
+. . .
+
+```{python}
+sales["total"] = sales["quantity"] * sales["price"]
+
+sales
+```
+
+. . .
+
+
+➡️ `iterrows()` est utile dans certains cas, mais il ne doit pas être le réflexe.
+
+
+# Résumé{.section-slide}
+
+## {.tiny-slide}
+
+| Notion | Syntaxe |
+|---|---|
+| convertir les types | `.astype()`, `pd.to_datetime()` |
+| supprimer des doublons | `drop_duplicates()` |
+| gérer les `NaN` | `.fillna()`, `.dropna()` |
+| trier | `.sort_values()`, `.sort_index()` |
+| regrouper, aggréger | `.groupby()`, `.agg()` |
+| tracer un graphique | `.plot()` |
+| boucler sur les lignes | `.iterrows()` |
+
+
+# A vous de jouer
+
+Faire les exercices du `TD6`
+
+<!-- Non relu, non utilisé, à voir...
+
+- unique()
+- merge et concat
+
+-----
+
+
+# Combiner plusieurs DataFrames {.section-slide}
+
+## Concaténer des DataFrames
+
+On dispose de deux tableaux contenant des ventes réalisées à des périodes différentes :
+
+```{python}
+sales_january = pd.DataFrame({
+    "product": ["Apple", "Banana"],
+    "quantity": [10, 15]
+})
+
+sales_february = pd.DataFrame({
+    "product": ["Orange", "Apple"],
+    "quantity": [8, 12]
+})
+```
+
+. . .
+
+On souhaite réunir les deux tableaux pour obtenir un seul historique de ventes.
+
+On utilise `pd.concat()` :
+
+```{python}
+pd.concat([sales_january, sales_february])
+```
+
+**## Comprendre les index après concaténation**
+
+Par défaut, les index des deux DataFrames sont conservés.
+
+```{python}
+pd.concat([sales_january, sales_february])
+```
+
+. . .
+
+On peut demander à pandas de recréer un index continu avec `ignore_index=True` :
+
+```{python}
+pd.concat(
+    [sales_january, sales_february],
+    ignore_index=True
+)
+```
+
+**## Fusionner des DataFrames**
+
+On dispose maintenant de deux tableaux :
+
+- un tableau contenant les ventes ;
+- un tableau contenant les informations sur les produits.
+
+```{python}
+sales = pd.DataFrame({
+    "product": ["Apple", "Banana", "Orange", "Apple"],
+    "quantity": [10, 15, 8, 12]
+})
+
+products = pd.DataFrame({
+    "product": ["Apple", "Banana", "Orange", "Pear"],
+    "category": ["Fruit", "Fruit", "Fruit", "Fruit"],
+    "price": [1.5, 2.0, 3.0, 2.5]
+})
+```
+
+👉 Comment ajouter le prix et la catégorie de chaque produit dans le tableau des ventes ?
+
+. . .
+
+On peut utiliser `pd.merge()` pour fusionner deux DataFrames à partir d'une colonne commune :
+
+```{python}
+pd.merge(sales, products, on="product")
+```
+
+**## Comprendre la jointure interne (`inner`)**
+
+Par défaut, `merge()` réalise une jointure interne.
+
+On peut l'indiquer explicitement avec `how="inner"` :
+
+```{python}
+pd.merge(
+    sales,
+    products,
+    on="product",
+    how="inner"
+)
+```
+
+. . .
+
+Seules les lignes dont la clé est présente dans les deux DataFrames sont conservées.
+
+Par exemple, le produit `Pear` n'apparaît pas dans le résultat : il n'y a aucune vente correspondante.
+
+**## `concat()` ou `merge()` ?**
+
+Ces deux opérations ne répondent pas au même besoin.
+
+:::: {.columns}
+::: {.column width="50%"}
+**`concat()`**
+
+Ajouter des lignes ou des colonnes à un DataFrame.
+
+![](img/pandas-concat.png)
+:::
+
+::: {.column width="50%"}
+**`merge()`**
+
+Associer des informations à partir d'une clé commune.
+
+![](img/pandas-merge.png)
+:::
+::::
+
+
+
+------
+
+## Identifier les valeurs distinctes
+
+La méthode `unique()` permet de connaître les différentes valeurs présentes dans une colonne.
+
+```{python}
+sales["product"].unique()
+```
+
+. . .
+
+👉 Combien de produits différents trouve-t-on dans ce tableau ?
+
+On peut également compter le nombre de valeurs distinctes avec `nunique()` :
+
+```{python}
+sales["product"].nunique()
+```
+ -->

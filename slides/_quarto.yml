@@ -1,0 +1,31 @@
+project:
+  type: default
+  output-dir: _site
+
+editor:
+  render-on-save: true
+
+# Theme dtslides
+# repo : https://github.com/Data-Wise/dtslides/tree/main
+# demo : https://data-wise.github.io/dtslides/example-academic.html
+# documentation : https://data-wise.github.io/dtslides/reference.html 
+
+format:
+  dtslides-revealjs:
+    theme: custom.scss
+    slide-number: c/t
+    footer: "Introduction à Python — L3 Économie-Gestion"
+    logo: ""
+    code-line-numbers: false
+    code-copy: false
+    highlight-style: pygments #close to jupyterlab
+    incremental: true
+    smaller: false
+    chalkboard: true
+    lang: fr
+    transition: none
+    echo: true
+    
+execute:
+  freeze: auto
+  warning: false

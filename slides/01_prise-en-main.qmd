@@ -1,0 +1,280 @@
+---
+title: "Séance 1 — Prise en main"
+subtitle: "Introduction à Python · L3 Économie-Gestion"
+author: ""
+# A préparer (enseignant) : dossier livecode/01 en local
+---
+
+ 
+# Présentation du cours {.section-slide}
+
+ 
+## Pourquoi Python en économie-gestion ? {.small-slide}
+
+
+- Le langage le plus utilisé en analyse de données (banques, instituts statistiques, cabinets de conseil, INSEE...).
+- Gratuit, lisible, énorme communauté → documentation et exemples partout. 
+- Un écosystème de **bibliothèques** : `numpy` (calcul), `pandas` (tableaux de données), `matplotlib` (graphiques), `statsmodels` (économétrie), `scipy` (optimisation).
+
+. . .
+
+::: {.callout-note}
+Ce cours va de la découverte de la programmation jusqu'à l'utilisation de python pour l'analyse de données... en 21h. On n'apprend pas *tout* Python, l'objectif est de devenir autonome pour *savoir apprendre*, c'est à dire savoir aller chercher l'information.
+:::
+
+
+## Objectifs {.small-slide}
+
+A l'issue du cours, l'étudiant.e doit être capable de :
+
+:::{.nonincremental}
+- utiliser un environnement de développement (IDE) Python et organiser ses fichiers (données, notebooks, code python) ;
+- écrire et exécuter des programmes Python simples, et notamment :
+  - maîtriser les concepts de variables, types, structures de données, conditions, boucles et fonctions ;
+  - manipuler vecteurs et des matrices avec `NumPy` ;
+  - importer, explorer, nettoyer et transformer des données avec `pandas` ;
+  - calculer et interpréter des statistiques descriptives ;
+  - produire des visualisations simples avec `matplotlib` ;
+  - utiliser un solveur simple avec `scipy`
+  - estimer et interpréter une régression linéaire simple avec `statsmodels` ;
+- utiliser la documentation officielle pour débuguer ses programmes ;
+- réaliser une analyse élémentaire de données économiques en mobilisant l'ensemble de ces outils.
+:::
+
+## Format des séances
+
+. . .
+
+🧰🛠️ Approche *Learn by doing*
+
+. . .
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+→ très peu de "cours magistral"
+
+. . .
+
+Séance type : 
+
+- 30 min maximum de présentation (au tableau) 
+- 1h30 de pratique (sur machine)
+
+## Déroulé {.tiny-slide}
+
+<style>
+.no-padding,
+.no-padding * {
+  padding: 0.2rem !important;
+  margin: 0 !important;
+}
+</style>
+
+::: {.no-padding}
+| Sem. | Durée | Séance                                                                   |
+| ---- | ----- | ------------------------------------------------------------------------ |
+| S40  | 2h30  | **1. Prise en main**                                                     |
+| S41  | 2h    | **2. Variables, types, structures de données**                           |
+| S42  | 2h30  | **3. Strutures de contrôle, boucles**                                    |
+| S43  | 2h    | **4. NumPy**                                                             |
+| S44  | —     | Toussaint                                                                |
+| S45  | 2h    | **5. pandas, premiers pas (1h)**<br>***+ Évaluation 1 (1h, à l'écrit)*** |
+| S46  | 2h    | **6. Importer, inspecter, nettoyer**                                     |
+| S47  | 2h    | **7. Transformer**                                                       |
+| S48  | 2h    | **8. Statistiques descriptives et visualisation**                        |
+| S49  | 2h    | **9. Optimisation et régression**                                        |
+| S50  | 2h    | (à préciser selon modalités d'évaluation finale)                         |
+:::
+
+<!-- 
+## Evaluation -->
+
+<!-- ## Supports -->
+
+# Séance 1 {.section-slide}
+
+## Objectifs
+
+À la fin de la séance vous savez  :
+
+- lancer Jupyterlab et vous y repérer (explorateur, notebook, terminal) ;
+- Utiliser un Notebook, et manipuler des **cellules de code** et des  **cellules de texte** ;
+- exécuter du code Python de deux façons : dans un notebook, dans un fichier `.py` ;
+- ouvrir votre dossier `intro-python` et y lancer un Terminal ;
+- lire un message d'erreur sans paniquer ;
+- programmer des choses simples en Python.
+
+
+# Configuration de l'ordinateur {.section-slide}
+
+## Configuration de l'ordinateur
+
+Si vous ne l'avez pas déjà faite, ce sera la 1ère étape après cette présentation. 
+ 
+. . .
+
+Vous allez suivre des instructions pas-à-pas, qui vont : 
+
+1. Installer Python (distribution *Miniconda*)
+2. Créer un dossier de travail `intro-python` sur l'ordinateur
+3. Configurer un *environnement python* dédié à ce cours
+4. Vérifier que tout est bien installé
+
+. . .
+
+Ensuite, vous démarrerez le TD1.
+
+
+# JupyerLab {.section-slide}
+
+## JupyerLab c'est quoi ?
+
+C'est un Environnement de développement ([IDE](https://fr.wikipedia.org/wiki/Environnement_de_d%C3%A9veloppement), en anglais).
+
+. . .
+
+Il se lance depuis un *Terminal*, et s'ouvre dans votre navigateur web.
+
+---
+
+Depuis *JupyerLab*, on peut :
+
+- 📁 parcourir ses fichiers (créer, supprimer, déplacer, etc.)
+- écrire du code dans des *scripts python*
+- exécuter des sripts python, à l'aide d'un *Terminal*
+- 📝 prendre des notes, au format *[Markdown](https://www.markdownguide.org/basic-syntax/)*
+- **ouvrir des *Notebooks python* dans lesquels on mélange des notes et du code**
+
+. . .
+
+👨‍🏫 [Démo](https://jupyter.org/try-jupyter/lab/) !
+
+## Lancer *JupyterLab* depuis son dossier de travail
+
+
+Vous le ferez **une fois que vous aurez installé python**.
+
+. . .
+
+C'est à faire à chaque début de TD (cf. instructions du TD).
+
+. . .
+
+👉 Il faut savoir où est votre dossier de travail
+
+::: {.nonincremental}
+- ordinateur UGA : `Ce PC` > `/votre nom d'utilisateur/` > `intro-python`
+- ordinateur perso : `/votre dossier utilisateur/` > `intro-python`
+:::
+
+## L'interface Jupyterlab
+ 
+- **À gauche** : l'explorateur de fichiers. Vous naviguez dans *vos* dossiers.
+- **Au centre** : les onglets (notebooks, fichiers texte, terminaux).
+- **Launcher** (bouton `+`) : créer un notebook, un fichier texte, un terminal, une console Python.<br>![Launcher](img/launcher.png){width=50%}
+ 
+# 3 types de fichiers à connaître {.section-slide}
+
+## Le texte au format markdown 
+
+Fichier de type `*.md`.
+
+- on peut l'éditer en l'ouvrant
+- ou le visualiser (`Open with...` > `Markdown Preview`)
+
+![](img/markdown-example.png)
+
+## Le script python
+
+Fichier de type `*.py`
+
+. . .
+
+![](img/python-script.png)
+
+. . .
+
+On exécute un script depuis un  *Terminal* avec
+
+```bash
+python <nom du script>
+```
+
+## Le notebook python
+
+Fichier de type `*.ipynb`
+
+
+:::: {.columns}
+::: {.column width="40%"}
+Il est organisé en cellules :
+
+- cellules de code (python)
+- cellule de texte (markdown)
+
+:::
+::: {.column width="60%"}
+![](img/notebook-example.png)
+:::
+::::
+
+---
+
+🤔 **Exécuter une cellule dans un notebook**
+
+<br>
+
+::: {.columns}
+::: {.column width="50%"}
+**Cellule de code**
+
+```{python}
+#| output: false
+prix = 12.5
+quantite = 3
+prix * quantite
+```
+
+Exécuter : `Shift + Entrée`. Le résultat de la dernière ligne s'affiche.
+:::
+::: {.column width="50%"}
+**Cellule de texte (Markdown)**
+
+```markdown
+## Titre de section
+Du texte, une *emphase*, du **gras**,
+une liste :
+- point 1
+- point 2
+```
+Exécuter : `Shift + Entrée`. Le texte s'affiche tel quel.
+
+:::
+:::
+
+---
+
+🤔 **Raccourcis indispensables dans un notebook**
+
+<br>
+
+:::{.no-padding}
+| Action | Raccourci |
+|---|---|
+| Naviguer d'une cellule à l'autre | Flèches `↑` et `↓` |
+| Exécuter la cellule et passer à la suivante | `Shift + Entrée` |
+| Passer la cellule en Markdown / en code | `M` / `Y`  |
+| Ajouter une cellule au-dessus (*above*) / en dessous (*below*) | `A` / `B` |
+| Supprimer une cellule | `D`, `D`  |
+:::
+**Important :** pour réaliser ces actions, il faut d'abord appuyer sur la touche `Échap` pour sortir de l'édition de la cellule.
+
+. . .
+
+Pour voir tous les raccourcis clavier : `Help > Show keyboard shortcuts...`
+
+
+# Questions ?
+
+# A vous de jouer
+
+Depuis Moodle, accédez au site du cours, et suivez les instructions du `TD1`.
